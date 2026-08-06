@@ -1,0 +1,335 @@
+# BRIEFING — Landing Page SaaS de E-commerce ("Vendly")
+
+> Objetivo: construir uma landing page single-page, responsiva, com estética
+> "dark tech / IA". Use o site de referência APENAS como inspiração de layout e
+> estilo — NÃO copie textos, logo, nome, mascote ou imagens de terceiros.
+> Substitua tudo pela marca "Vendly" (placeholder — trocar pelo nome real depois).
+
+---
+
+## 0. Referência visual
+
+- URL de referência: https://datacrazy.io
+- Se você tiver ferramentas de browser (Playwright/Puppeteer/Chrome DevTools MCP):
+  1. Abra a URL e tire screenshots do topo ao rodapé.
+  2. Extraia paleta de cores, espaçamentos e ordem das seções.
+  3. Salve observações em /docs/design-reference.md antes de implementar.
+- Se NÃO tiver browser: use os screenshots que já foram anexados como referência.
+
+Características visuais a recriar (com marca própria):
+header flutuante azul arredondado, fundo preto-azulado, gradientes roxo→azul,
+glassmorphism nos cards, screenshots de produto flutuando com sombra,
+faixa de números, carrossel de logos, FAQ em card branco, marca d'água gigante no footer.
+
+---
+
+## 1. Stack
+
+- Next.js 14 (App Router) + TypeScript
+- Tailwind CSS
+- Framer Motion (animações on-scroll)
+- lucide-react (ícones)
+- Componentização: cada seção = um componente em /components
+- Conteúdo centralizado em /data/content.ts (ver seção 6 abaixo)
+
+---
+
+## 2. Design tokens (tailwind.config.ts -> theme.extend.colors)
+
+- bg: "#0A0A14"
+- bg-alt: "#0D0B1F"
+- primary-from: "#6D28D9"
+- primary-to: "#2563EB"
+- accent-blue: "#2F6BFF"
+- danger: "#EF4444"
+- text-muted: "#A0A0B0"
+- Fonte: Inter (next/font), títulos font-weight 800
+
+Utilitários CSS a criar:
+- .gradient-primary: linear-gradient(135deg, #6D28D9, #2563EB)
+- .glass: bg branco 5%, backdrop-blur, borda branca 8%, radius 16px
+- .glow: box-shadow difuso roxo/azul atrás de cards
+- botões pill (radius full) com gradiente e hover glow
+
+---
+
+## 3. Estrutura de seções (nesta ordem)
+
+1. **Header flutuante** — fixo no topo, container com margin, fundo azul (#2F6BFF),
+   cantos arredondados, sombra. Logo à esquerda, nav central (Início, Recursos,
+   Nichos, Planos), à direita botão outline "Entrar" + botão gradiente "Ver planos".
+   Vira menu hambúrguer no mobile.
+
+2. **Hero** (fundo escuro com glow radial roxo atrás) — badge pill em cima,
+   H1 gigante em 2 linhas, subtítulo, parágrafo cinza, 2 CTAs pill,
+   e abaixo um mockup do dashboard (placeholder com blur) com float animado.
+
+3. **Features intro** — badge pill centralizado, H2 grande em 2 linhas, parágrafo cinza.
+
+4. **Grid de 6 feature cards** — 1 col mobile / 2-3 col desktop, glass, ícone,
+   título e descrição curta.
+
+5. **Comparativo em 3 colunas** — esquerda "Outras plataformas" (dores, palavra em
+   vermelho), centro imagem/ícone, direita "Vendly" (benefícios, "Tudo em um").
+
+6. **Faixa de números** — 3-4 métricas grandes com legenda, números em gradiente.
+
+7. **Nichos** — badge + H2, grid de cards + card final com CTA, e um carrossel
+   horizontal infinito (marquee) de logos placeholder.
+
+8. **FAQ** — card grande branco arredondado sobre fundo escuro, badge, H2,
+   acordeão com ~8 perguntas expansíveis (estado + animação de altura), CTA final.
+
+9. **Footer** — colunas de links, banner "Parceiro oficial" em card azul,
+   dados da empresa (placeholder) e marca d'água gigante do nome em baixa opacidade.
+
+---
+
+## 4. Animações
+
+- fade-in + slide-up on-scroll (Framer Motion whileInView) em cada seção
+- float sutil (loop) no mockup do hero
+- marquee contínuo nos logos
+- hover scale/glow em cards e botões
+
+---
+
+## 5. Responsividade
+
+Mobile-first. Header vira hambúrguer. Grids colapsam para 1 coluna.
+Títulos hero reduzem para ~40px no mobile.
+
+---
+
+## 6. Conteúdo — criar em /data/content.ts
+
+```typescript
+export const brand = {
+  name: "Vendly",
+  tagline: "Plataforma de vendas para e-commerce",
+};
+
+export const nav = {
+  links: [
+    { label: "Início", href: "#hero" },
+    { label: "Recursos", href: "#recursos" },
+    { label: "Nichos", href: "#nichos" },
+    { label: "Planos", href: "#planos" },
+  ],
+  loginLabel: "Entrar",
+  ctaLabel: "Ver planos",
+};
+
+export const hero = {
+  badge: "PLATAFORMA COM IA INTEGRADA",
+  titleLine1: "Não é só um e-commerce.",
+  titleLine2: "É a sua operação inteira.",
+  subtitle: "Quem vende com a Vendly não corre atrás do mercado. Sai na frente.",
+  paragraph:
+    "Loja, estoque, marketing, atendimento e dados em tempo real — tudo em um só painel, feito para escalar junto com você.",
+  ctaPrimary: "Ver planos",
+  ctaSecondary: "Agendar demo",
+};
+
+export const featuresIntro = {
+  badge: "Como você escala?",
+  titleLine1: "Mais que uma loja online.",
+  titleLine2: "Controle total sobre cada venda.",
+  paragraph:
+    "IA, automações, estoque, checkout e relatórios integrados — tudo funcionando junto, no seu ritmo.",
+};
+
+export const features = [
+  {
+    title: "IA que vende por você",
+    description:
+      "Recomendações de produto, recuperação de carrinho e respostas automáticas com base no comportamento real do cliente.",
+  },
+  {
+    title: "BI e relatórios em tempo real",
+    description:
+      "Acompanhe faturamento, ticket médio, margem, CAC e produtos mais vendidos sem depender de planilhas.",
+  },
+  {
+    title: "Integrações e API aberta",
+    description:
+      "Conecte marketplaces, gateways de pagamento, ERPs e ferramentas de frete. O limite é a sua operação.",
+  },
+  {
+    title: "Automação de campanhas",
+    description:
+      "Cupons, e-mails e mensagens disparados automaticamente por etapa da jornada de compra.",
+  },
+  {
+    title: "Checkout multicanal",
+    description:
+      "Venda no site, WhatsApp, Instagram e marketplaces com um checkout único e otimizado para conversão.",
+  },
+  {
+    title: "Gestão de estoque inteligente",
+    description:
+      "Sincronize estoque entre canais, receba alertas de reposição e evite vender o que não tem.",
+  },
+];
+
+export const comparison = {
+  othersTitle: "Outras plataformas",
+  othersHighlight: "de e-commerce",
+  othersSubtitle: "você junta várias ferramentas e torce pra tudo conversar.",
+  othersPoints: [
+    "Loja, marketing e estoque em sistemas separados",
+    "Integrações frágeis que quebram sozinhas",
+    "Relatórios manuais em planilhas",
+    "Suporte lento quando algo dá errado",
+  ],
+  ourTitle: "Vendly",
+  ourSubtitle: "É tudo em um só lugar.",
+  ourPoints: [
+    "Loja, estoque, marketing e dados integrados",
+    "API aberta e integrações nativas estáveis",
+    "Relatórios automáticos em tempo real",
+    "Suporte humano com resposta rápida",
+  ],
+};
+
+export const stats = [
+  { value: "+2.600", label: "lojas ativas na plataforma" },
+  { value: "+10.000", label: "pedidos processados por dia" },
+  { value: "R$ 500M", label: "em vendas transacionadas" },
+  { value: "99,9%", label: "de uptime garantido" },
+];
+
+export const niches = {
+  badge: "Para quem é a Vendly?",
+  title: "De lojas iniciantes a operações que faturam milhões.",
+  subtitle:
+    "Se você vende produtos físicos ou digitais e quer escalar com dados, a Vendly foi feita pra você.",
+  items: [
+    {
+      title: "MODA E VAREJO",
+      description:
+        "Gerencie catálogos grandes, variações de produto e coleções sazonais sem perder o controle.",
+    },
+    {
+      title: "DROPSHIPPING",
+      description:
+        "Sincronize fornecedores, automatize pedidos e acompanhe margem em tempo real.",
+    },
+    {
+      title: "ASSINATURAS",
+      description:
+        "Controle recorrências, renovações e upsells com cobrança automática.",
+    },
+    {
+      title: "PRODUTOS DIGITAIS",
+      description:
+        "Entrega automática, área de membros e checkout otimizado para infoprodutos.",
+    },
+    {
+      title: "MARKETPLACES",
+      description:
+        "Venda em múltiplos canais e centralize todos os pedidos em um só painel.",
+    },
+  ],
+  ctaCardText:
+    "Se você precisa vender mais com menos esforço, a Vendly foi feita para a sua operação.",
+  ctaLabel: "Assinar agora",
+};
+
+export const faq = {
+  badge: "Perguntas frequentes",
+  titleLine1: "Provavelmente você tenha",
+  titleLine2: "alguma dessas dúvidas",
+  items: [
+    {
+      q: "Qual a diferença entre a Vendly e outras plataformas de e-commerce?",
+      a: "A Vendly reúne loja, estoque, marketing, atendimento e relatórios em um único sistema com IA integrada, eliminando a necessidade de juntar várias ferramentas separadas.",
+    },
+    {
+      q: "A Vendly funciona para qualquer tipo de produto?",
+      a: "Sim. A plataforma atende produtos físicos, digitais, assinaturas e dropshipping, com recursos específicos para cada modelo de venda.",
+    },
+    {
+      q: "Como a IA ajuda a aumentar minhas vendas?",
+      a: "A IA analisa o comportamento dos clientes para recomendar produtos, recuperar carrinhos abandonados e automatizar respostas, aumentando a conversão sem esforço manual.",
+    },
+    {
+      q: "A Vendly integra com marketplaces e meios de pagamento?",
+      a: "Sim. Oferecemos integrações nativas com os principais marketplaces, gateways de pagamento, ERPs e transportadoras, além de uma API aberta.",
+    },
+    {
+      q: "Consigo automatizar campanhas e atendimento?",
+      a: "Sim. Você configura cupons, e-mails e mensagens automáticas por etapa da jornada de compra, além de respostas automáticas no atendimento.",
+    },
+    {
+      q: "Consigo acompanhar meus resultados em tempo real?",
+      a: "Sim. O painel de BI mostra faturamento, ticket médio, margem e produtos mais vendidos atualizados em tempo real.",
+    },
+    {
+      q: "Como funciona a migração da minha loja atual?",
+      a: "Nosso time de implantação ajuda a importar seus produtos, clientes e pedidos, com treinamento para você começar a vender rápido.",
+    },
+    {
+      q: "E se eu precisar de suporte?",
+      a: "Você conta com suporte humano de resposta rápida por chat, além de uma base de conhecimento e comunidade de lojistas.",
+    },
+  ],
+  ctaText:
+    "Ainda não encontrou a sua dúvida? Nosso time está pronto para te mostrar a plataforma na prática.",
+  ctaLabel: "Agendar demonstração",
+};
+
+export const footer = {
+  columns: [
+    {
+      title: "Recursos",
+      links: ["Benefícios", "Integrações", "IA de vendas", "Comparativo", "Ajuda"],
+    },
+    {
+      title: "Empresa",
+      links: ["Sobre nós", "Depoimentos", "Seja parceiro", "Blog"],
+    },
+    {
+      title: "Legal",
+      links: ["Política de privacidade", "Termos de uso"],
+    },
+  ],
+  partnerBadge: "Parceiro oficial",
+  partnerTitle: "Tecnologia certificada.",
+  partnerText:
+    "Nossa plataforma atende aos mais rigorosos padrões de segurança e disponibilidade. Suporte em tempo real.",
+  companyInfo: "© 2026 Vendly Ltda. Todos os direitos reservados.",
+  watermark: "VENDLY",
+};
+```
+
+---
+
+## 7. Fluxo de trabalho recomendado
+
+1. Setup (Next + Tailwind + tokens + fontes + utilitários CSS)
+2. Criar /data/content.ts com o conteúdo da seção 6
+3. Implementar seção por seção NA ORDEM: Header → Hero → Features intro →
+   Grid de features → Comparativo → Números → Nichos → FAQ → Footer
+4. Testar `npm run dev` após cada seção
+5. Comparar com a referência e ajustar espaçamento/proporções
+
+---
+
+## 8. (Opcional) Habilitar browser no Claude Code
+
+Para o Claude Code acessar o site de referência ao vivo, adicione um MCP de browser:
+
+```bash
+claude mcp add playwright npx '@playwright/mcp@latest'
+```
+
+Alternativas: Puppeteer MCP ou Chrome DevTools MCP.
+Sem MCP: use os screenshots anexados como referência visual.
+
+---
+
+## 9. Entregável
+
+Projeto rodando com `npm run dev`, componentes limpos e reutilizáveis,
+todo o texto editável via /data/content.ts, responsivo e fiel à estrutura da referência.
