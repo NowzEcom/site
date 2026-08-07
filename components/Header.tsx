@@ -17,22 +17,24 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-4 z-50 px-4 sm:px-6">
+    /* barra preta flutuante: descola do topo e encolhe um pouco ao rolar */
+    <header className="fixed inset-x-0 top-3 z-50 px-4 sm:top-4 sm:px-6">
       <div
-        className={`surface-brand mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-5 py-3 transition-shadow duration-300 sm:rounded-full sm:px-6 ${
+        className={`surface-dark floating-bar mx-auto flex max-w-[1120px] items-center justify-between border px-4 transition-all duration-300 sm:px-5 ${
           scrolled
-            ? "shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_50px_rgba(76,29,149,0.55)]"
-            : ""
+            ? "h-14 border-white/12 bg-ink/95 backdrop-blur"
+            : "h-16 border-transparent"
         }`}
       >
         <a href="/#hero" className="flex items-center">
           <Image
-            src="/brand/logo-white.png"
+            src="/brand/nowzecom-lockup-light.svg"
             alt={brand.name}
-            width={1322}
-            height={106}
+            width={664}
+            height={160}
             priority
-            className="h-[15px] w-auto sm:h-[17px]"
+            unoptimized
+            className="h-7 w-auto sm:h-8"
           />
         </a>
 
@@ -41,62 +43,63 @@ export default function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-white/80 transition-colors hover:text-white"
+              className="text-sm text-white transition-colors hover:text-accent"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
-          <a href={nav.loginHref} className="btn btn-sm btn-glass">
+        <div className="hidden items-center gap-5 md:flex">
+          <a
+            href={nav.loginHref}
+            className="text-sm text-white transition-colors hover:text-accent"
+          >
             {nav.loginLabel}
           </a>
-          <a href={nav.ctaHref} className="btn btn-sm btn-white">
+          {/* sobre preto a laranja tem contraste de sobra e pode liderar */}
+          <a href={nav.ctaHref} className="btn btn-sm btn-accent">
             {nav.ctaLabel}
           </a>
         </div>
 
-        <button
-          type="button"
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-          className="text-white md:hidden"
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* mobile: wordmark + botão, sem hambúrguer no lugar do CTA */}
+        <div className="flex items-center gap-3 md:hidden">
+          <a href={nav.ctaHref} className="btn btn-sm btn-accent">
+            {nav.ctaLabel}
+          </a>
+          <button
+            type="button"
+            aria-label={open ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+            className="text-white"
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
 
       {open && (
-        <div className="surface-brand mx-auto mt-2 max-w-6xl rounded-2xl p-5 md:hidden">
-          <nav className="flex flex-col gap-4">
+        <div className="surface-dark floating-bar mx-auto mt-2 max-w-[1120px] border border-white/12 md:hidden">
+          <nav className="flex flex-col gap-4 p-5">
             {nav.links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="text-base font-medium text-white/85 hover:text-white"
+                className="text-base text-white hover:text-accent"
               >
                 {link.label}
               </a>
             ))}
-            <div className="mt-2 flex flex-col gap-3">
-              <a
-                href={nav.loginHref}
-                onClick={() => setOpen(false)}
-                className="btn btn-sm btn-glass"
-              >
-                {nav.loginLabel}
-              </a>
-              <a
-                href={nav.ctaHref}
-                onClick={() => setOpen(false)}
-                className="btn btn-sm btn-white"
-              >
-                {nav.ctaLabel}
-              </a>
-            </div>
+            <a
+              href={nav.loginHref}
+              onClick={() => setOpen(false)}
+              className="text-base text-white hover:text-accent"
+            >
+              {nav.loginLabel}
+            </a>
           </nav>
         </div>
       )}

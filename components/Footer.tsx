@@ -1,76 +1,135 @@
 import Image from "next/image";
-import { ShieldCheck } from "lucide-react";
+import { ArrowRight, Instagram, Linkedin, Wrench, Youtube } from "lucide-react";
+import { TikTokMark } from "./ChannelMarks";
 import { brand, footer } from "@/data/content";
 import Reveal from "./Reveal";
 
+const socialIcons: Record<
+  string,
+  React.ComponentType<{ size?: number; strokeWidth?: number }>
+> = {
+  Instagram,
+  LinkedIn: Linkedin,
+  YouTube: Youtube,
+  TikTok: TikTokMark,
+};
+
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden pt-24">
-      {/* linha de luz no topo do footer */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-[10%] right-[10%] top-0 h-px bg-gradient-to-r from-transparent via-violet-400/50 to-transparent"
-      />
-      <div className="wrap">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.2fr_2fr]">
-          {/* banner parceiro */}
-          <Reveal>
-            <div className="card-accent p-8">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white">
-                <ShieldCheck size={13} />
-                {footer.partnerBadge}
-              </span>
-              <h3 className="mt-4 text-2xl font-extrabold text-white">
-                {footer.partnerTitle}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/80">
-                {footer.partnerText}
+    /* bloco preto, corte reto: sem degradê, sem overlay */
+    <footer className="surface-dark relative overflow-hidden pt-12 sm:pt-16">
+      <div className="wrap relative z-10">
+        {/* card de serviço — largura total do container */}
+        <Reveal>
+          <div className="card-accent relative overflow-hidden">
+            <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[1.5fr_1fr]">
+              <div className="px-6 py-6 sm:px-8 sm:py-7">
+                <span className="inline-flex items-center gap-2 rounded-control bg-ink/12 px-3 py-1 text-[11px] font-medium uppercase tracking-widest text-ink">
+                  <Wrench size={13} strokeWidth={1.75} />
+                  {footer.serviceBadge}
+                </span>
+                <h3 className="heading-tight mt-3 whitespace-nowrap text-xl font-semibold text-ink sm:text-2xl">
+                  {footer.serviceTitle}
+                </h3>
+                <p className="mt-2 max-w-lg text-sm leading-relaxed text-ink/75">
+                  {footer.serviceText}
+                </p>
+                <a
+                  href={footer.serviceCtaHref}
+                  className="btn btn-sm btn-primary mt-5"
+                >
+                  {footer.serviceCtaLabel}
+                  <ArrowRight size={16} strokeWidth={1.75} />
+                </a>
+              </div>
+
+              {/* logo flutuante com anéis saindo do centro */}
+              <div className="relative hidden h-full min-h-[130px] items-center justify-center lg:flex">
+                <span aria-hidden className="halo-ring" />
+                <span aria-hidden className="halo-ring halo-ring--2" />
+                <span aria-hidden className="halo-ring halo-ring--3" />
+                <Image
+                  src="/brand/nowzecom-icon.svg"
+                  alt=""
+                  width={512}
+                  height={512}
+                  unoptimized
+                  className="logo-float relative z-10 h-28 w-28 rounded-[30px]"
+                />
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* colunas de links */}
+        <div className="mt-10 grid grid-cols-2 gap-8 sm:grid-cols-4">
+          {footer.columns.map((col, i) => (
+            <Reveal key={col.title} delay={i * 0.08}>
+              <p className="text-[13px] font-medium uppercase tracking-widest text-white">
+                {col.title}
               </p>
+              <ul className="mt-4 space-y-3">
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      className="text-sm text-white/55 transition-colors hover:text-white"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+
+          {/* quarta coluna: redes sociais, só ícones */}
+          <Reveal delay={footer.columns.length * 0.08}>
+            <p className="text-[13px] font-medium uppercase tracking-widest text-white">
+              Redes sociais
+            </p>
+            <div className="mt-4 flex items-center gap-2.5">
+              {footer.social.map(({ name, href }) => {
+                const Icon = socialIcons[name];
+                return (
+                  <a
+                    key={name}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={name}
+                    className="flex h-9 w-9 items-center justify-center rounded-control border border-white/12 text-white/70 transition-colors hover:border-accent hover:bg-accent hover:text-ink"
+                  >
+                    <Icon size={16} strokeWidth={1.75} />
+                  </a>
+                );
+              })}
             </div>
           </Reveal>
-
-          {/* colunas de links */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
-            {footer.columns.map((col, i) => (
-              <Reveal key={col.title} delay={i * 0.08}>
-                <p className="text-sm font-extrabold uppercase tracking-widest text-white">
-                  {col.title}
-                </p>
-                <ul className="mt-4 space-y-3">
-                  {col.links.map((link) => (
-                    <li key={link.label}>
-                      <a
-                        href={link.href}
-                        className="text-sm text-text-muted transition-colors hover:text-white"
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/5 py-8 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 py-5 sm:flex-row">
           <Image
-            src="/brand/logo-white.png"
+            src="/brand/nowzecom-lockup-light.svg"
             alt={brand.name}
-            width={1322}
-            height={106}
-            className="h-4 w-auto"
+            width={664}
+            height={160}
+            unoptimized
+            className="h-7 w-auto"
           />
-          <p className="text-xs text-text-muted">{footer.companyInfo}</p>
+
+          <p className="text-xs text-white/45">{footer.companyInfo}</p>
         </div>
       </div>
 
       {/* marca d'água gigante */}
+      {/* marca d'água recortada: só a metade de cima aparece,
+          para não custar 250px de altura ao rodapé */}
       <div
         aria-hidden
-        className="pointer-events-none select-none overflow-hidden text-center"
+        className="pointer-events-none relative h-[70px] select-none overflow-hidden text-center sm:h-[90px]"
       >
-        <span className="block translate-y-[22%] bg-gradient-to-b from-violet-300/15 via-white/[0.05] to-transparent bg-clip-text text-[18vw] font-extrabold leading-none tracking-tighter text-transparent">
+        <span className="block text-[13vw] font-semibold leading-[0.72] tracking-tighter text-white/[0.06]">
           {footer.watermark}
         </span>
       </div>

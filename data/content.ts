@@ -60,10 +60,10 @@ export const features = [
   },
   {
     icon: "sparkles",
-    eyebrow: "SUA MARCA",
-    title: "Loja com a sua cara",
+    eyebrow: "INTEGRAÇÕES",
+    title: "Integrações e API",
     description:
-      "Temas personalizáveis com editor e preview, cor da marca, logo e domínio próprio. A loja é sua — e parece sua.",
+      "API REST e webhooks para plugar ERP, logística e o que a sua operação já usa. Cada evento da loja vira um gatilho.",
   },
   {
     icon: "megaphone",
@@ -494,10 +494,22 @@ export const footer = {
       ],
     },
   ],
-  partnerBadge: "Regra de ouro",
-  partnerTitle: "Seu dinheiro, direto na sua conta.",
-  partnerText:
-    "A Nowzecom nunca intermedia o pagamento das suas vendas nem armazena dados de cartão. Você conecta os seus próprios provedores — e o dinheiro é seu, do pedido ao Pix.",
+  /* Redes sociais: só ícones no rodapé.
+     TODO: trocar pelos perfis reais antes de publicar. */
+  social: [
+    { name: "Instagram", href: "https://instagram.com/nowzecom" },
+    { name: "LinkedIn", href: "https://linkedin.com/company/nowzecom" },
+    { name: "YouTube", href: "https://youtube.com/@nowzecom" },
+    { name: "TikTok", href: "https://tiktok.com/@nowzecom" },
+  ],
+
+  /* Card de largura total acima do rodapé: serviço de montagem da loja. */
+  serviceBadge: "Montagem assistida",
+  serviceTitle: "Com dificuldade? A gente monta a sua loja.",
+  serviceText:
+    "Nossa equipe cadastra os seus produtos, configura o tema com a sua marca e conecta o checkout do seu jeito. Você aprova e já começa a receber pedidos.",
+  serviceCtaLabel: "Quero ajuda para montar",
+  serviceCtaHref: "/demo",
   companyInfo: "© 2026 Nowzecom Ltda. Todos os direitos reservados.",
   watermark: "NOWZECOM",
 };

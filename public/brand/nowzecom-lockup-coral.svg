@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 872 160" width="872" height="160" fill="none">
+<defs></defs>
+  <rect width="872" height="160" fill="#FF6B2C"></rect>
+  <g transform="scale(0.3125)">
+  <rect width="512" height="512" rx="138" fill="#14110F"></rect>
+  <circle cx="133" cy="143" r="20" fill="#FF6B2C"></circle>
+  <circle cx="200" cy="143" r="20" fill="#FAF6F2" opacity="0.32"></circle>
+  <circle cx="266" cy="143" r="20" fill="#FAF6F2" opacity="0.32"></circle>
+  <path d="M72 205 H440" stroke="#FAF6F2" stroke-width="15" opacity="0.18"></path>
+  <path d="M174 266 H338 L174 379 H338" stroke="#FAF6F2" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"></path>
+  </g>
+  <text x="200" y="99" font-family="Sora, &#39;Sora ExtraBold&#39;, Segoe UI, Helvetica, Arial, sans-serif" font-weight="800" font-size="70" letter-spacing="-3.15" fill="#14110F">nowzecom</text>
+</svg>

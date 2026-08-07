@@ -4,41 +4,41 @@ import Reveal from "./Reveal";
 
 export default function Stats() {
   return (
-    <section className="section overflow-hidden">
-      {/* cursores estilo Figma — assinatura da página */}
-      <div className="figma-cursor left-[12%] top-[18%] hidden md:block">
-        <MousePointer2 size={18} className="fill-accent-blue text-accent-blue" />
-        <span
-          className="figma-label ml-3 inline-block"
-          style={{ backgroundImage: "linear-gradient(180deg,#3d78ff,#2456e6)" }}
-        >
+    <section className="section section-alt overflow-hidden">
+      {/* cursores estilo Figma — assinatura da página.
+          Um em laranja (a marca), outro em tinta (o lojista). */}
+      <div className="figma-cursor left-[8%] top-[22%] hidden lg:block">
+        <MousePointer2 size={16} className="fill-accent text-accent" />
+        <span className="figma-label ml-3 inline-block bg-accent text-ink">
           {brand.name.toUpperCase()}
         </span>
       </div>
       <div
-        className="figma-cursor bottom-[16%] right-[14%] hidden md:block"
+        className="figma-cursor bottom-[22%] right-[9%] hidden lg:block"
         style={{ animationDelay: "1.4s" }}
       >
         <MousePointer2
-          size={18}
-          className="-scale-x-100 fill-violet-500 text-violet-500"
+          size={16}
+          className="-scale-x-100 fill-ink text-ink"
         />
-        <span
-          className="figma-label ml-3 inline-block"
-          style={{ backgroundImage: "linear-gradient(180deg,#8b5cf6,#6d28d9)" }}
-        >
+        <span className="figma-label ml-3 inline-block bg-ink text-white">
           VOCÊ
         </span>
       </div>
 
       <div className="wrap">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-14 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-4">
           {stats.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 0.1} className="text-center">
-              <p className="heading-tight text-5xl font-extrabold text-white [text-shadow:0_0_40px_rgba(139,92,246,0.45)] sm:text-6xl">
+              <p className="heading-tight text-4xl font-semibold text-ink [font-variant-numeric:tabular-nums] sm:text-5xl">
                 {stat.value}
               </p>
-              <p className="mx-auto mt-3 max-w-[180px] text-sm text-text-muted">
+              {/* traço laranja no lugar do brilho roxo que existia antes */}
+              <span
+                aria-hidden
+                className="mx-auto mt-4 block h-0.5 w-8 rounded-full bg-accent"
+              />
+              <p className="mx-auto mt-4 max-w-[180px] text-sm leading-relaxed text-text-muted">
                 {stat.label}
               </p>
             </Reveal>

@@ -16,20 +16,24 @@ export default function Niches() {
           <p className="section-sub mx-auto mt-6 max-w-2xl">
             {niches.subtitle}
           </p>
-          <p className="mt-6 font-mono text-sm tracking-wide text-white/50">
+          <p className="mt-6 font-mono text-sm tracking-wide text-text-muted">
             feita para{" "}
             <Typewriter
               words={niches.items.map((item) => item.title.toLowerCase())}
-              className="font-bold text-white"
+              className="font-bold text-ink"
             />
           </p>
         </Reveal>
 
         <div className="mt-20 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {niches.items.map((item, i) => (
-            <Reveal key={item.title} delay={i * 0.08}>
+            <Reveal
+              key={item.title}
+              delay={i * 0.07}
+              from={i % 3 === 0 ? "left" : i % 3 === 2 ? "right" : "up"}
+            >
               <div className="card-lux h-full p-7">
-                <p className="text-xs font-extrabold tracking-[0.2em] text-accent-blue">
+                <p className="text-xs font-semibold tracking-[0.2em] text-ink">
                   {item.title}
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-text-muted">
@@ -43,18 +47,14 @@ export default function Niches() {
           <Reveal delay={niches.items.length * 0.08}>
             <div
               id="planos"
-              className="card-brand glow relative flex h-full flex-col justify-between overflow-hidden p-7"
+              className="card-brand relative flex h-full flex-col justify-between overflow-hidden p-7"
             >
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/20 blur-3xl"
-              />
-              <p className="relative text-[15px] font-semibold leading-relaxed text-white">
+              <p className="relative text-[15px] font-medium leading-relaxed text-white">
                 {niches.ctaCardText}
               </p>
               <a
                 href="/planos"
-                className="btn btn-sm btn-white relative mt-6"
+                className="btn btn-sm btn-accent relative mt-6"
               >
                 {niches.ctaLabel}
                 <ArrowRight size={16} />
@@ -78,7 +78,7 @@ export default function Niches() {
             {[...row.logos, ...row.logos, ...row.logos, ...row.logos].map((logo, i) => (
               <div
                 key={`${logo}-${i}`}
-                className="flex items-center gap-2 rounded-full border border-white/8 bg-white/[0.03] px-8 py-3 text-sm font-bold tracking-wide text-white/40 transition-colors hover:text-white/70"
+                className="flex items-center gap-2 rounded-full border border-border bg-surface px-8 py-3 text-sm font-bold tracking-wide text-text-muted transition-colors hover:text-text-muted"
               >
                 <Store size={15} />
                 {logo}

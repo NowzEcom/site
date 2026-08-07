@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import { brand } from "@/data/content";
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist",
 });
 
 export const metadata: Metadata = {
@@ -18,8 +18,12 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={inter.variable}>
-      <body className="dot-grid antialiased">{children}</body>
+    <html lang="pt-BR" className={geist.variable}>
+      <body className="dot-grid antialiased">
+        {children}
+        {/* véu embaçado fixo na base da viewport */}
+        <div aria-hidden className="bottom-blur" />
+      </body>
     </html>
   );
 }

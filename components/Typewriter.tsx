@@ -39,7 +39,7 @@ export default function Typewriter({ words, className = "" }: TypewriterProps) {
   return (
     <span className={className}>
       {text}
-      <span className="animate-pulse text-accent-blue">▌</span>
+      <span className="animate-pulse text-ink">▌</span>
     </span>
   );
 }

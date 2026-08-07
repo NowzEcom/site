@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
+/* =========================================================
+   PALETA — creme, tinta e laranja.
+   Regra que governa tudo abaixo:
+   · #FF6B2C NUNCA é texto sobre fundo claro (2,64:1, reprova).
+   · Texto sobre laranja é #0A0A0A, nunca branco (7,39:1 vs 2,84:1).
+   · Ação primária é tinta. A laranja é acento e aparece pouco.
+   · Sem gradiente, sem sombra: borda é o elemento estrutural.
+   Documentação: docs/design-system.md
+   ========================================================= */
+
 @theme {
-  --color-bg: #08080f;
-  --color-bg-alt: #0d0b1f;
-  --color-primary-from: #6d28d9;
-  --color-primary-to: #2563eb;
-  --color-accent-blue: #2f6bff;
-  --color-danger: #ef4444;
-  --color-text-muted: #9b9bad;
+  --color-bg: #faf6f2; /* fundo base */
+  --color-bg-alt: #ffffff; /* superfície sobre o creme */
+  --color-surface: #ffffff;
+  --color-ink: #14110f; /* texto e ação primária — mesmo preto do logo */
+  --color-accent: #ff6b2c; /* acento — nunca texto no claro */
+  --color-text-muted: #5a5450; /* cinza quente, não neutro */
+  --color-faint: #8a817b;
+  --color-border: #e8e0d8; /* creme escurecido */
+  --color-danger: #dc2626;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 
-  /* ---- radius padrão (use rounded-badge / rounded-tile / rounded-card / rounded-panel) ---- */
-  --radius-badge: 8px;
-  --radius-tile: 16px;
-  --radius-card: 20px;
-  --radius-panel: 28px;
+  /* ---- raio: fonte única de verdade ----
+     Nada de rounded-2xl / rounded-full solto no JSX. Todo canto
+     arredondado sai de um destes quatro, via .btn/.badge/.card-* ou
+     pelos utilitários rounded-control / -tile / -card / -panel. */
+  --radius-control: 8px; /* botão, campo, selo, barra do header */
+  --radius-badge: 8px; /* alias de control, para chamadas antigas */
+  --radius-tile: 12px; /* tile de ícone */
+  --radius-card: 12px; /* card e superfície */
+  --radius-panel: 16px; /* painel grande */
 
   --animate-marquee: marquee 35s linear infinite;
   --animate-float: float 7s ease-in-out infinite;
-  --animate-twinkle: twinkle 3s ease-in-out infinite;
-  --animate-cursor-drift: cursor-drift 9s ease-in-out infinite;
 
   @keyframes marquee {
     from {
@@ -34,35 +48,10 @@
   @keyframes float {
     0%,
     100% {
-      transform: translateY(0) rotateX(4deg);
+      transform: translateY(0);
     }
     50% {
-      transform: translateY(-12px) rotateX(4deg);
-    }
-  }
-
-  @keyframes twinkle {
-    0%,
-    100% {
-      opacity: 0.1;
-      transform: scale(0.7);
-    }
-    50% {
-      opacity: 0.9;
-      transform: scale(1.15);
-    }
-  }
-
-  @keyframes cursor-drift {
-    0%,
-    100% {
-      transform: translate(0, 0) rotate(0deg);
-    }
-    30% {
-      transform: translate(22px, -14px) rotate(-2deg);
-    }
-    65% {
-      transform: translate(-14px, 10px) rotate(2deg);
+      transform: translateY(-10px);
     }
   }
 }
@@ -72,24 +61,24 @@ html {
 }
 
 ::selection {
-  background: rgb(109 40 217 / 0.6);
-  color: #fff;
+  background: rgb(255 107 44 / 0.28);
+  color: #14110f;
 }
 
 :focus-visible {
-  outline: 2px solid rgb(47 107 255 / 0.7);
+  outline: 2px solid #ff6b2c;
   outline-offset: 2px;
 }
 
 body {
   background-color: var(--color-bg);
-  color: #ffffff;
+  color: var(--color-ink);
   font-family: var(--font-sans);
   overflow-x: hidden;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
-/* ---- textura global de micro-pontos (referência) ---- */
+/* a textura de pontos era branca sobre preto — no claro vira tinta discreta */
 .dot-grid {
   position: relative;
 }
@@ -100,16 +89,15 @@ body {
   inset: 0;
   pointer-events: none;
   background-image: radial-gradient(
-    circle at 1px 1px,
-    rgb(255 255 255 / 0.055) 1px,
+    circle at 1.5px 1.5px,
+    rgb(20 17 15 / 0.055) 1.7px,
     transparent 0
   );
-  background-size: 22px 22px;
-  mask-image: linear-gradient(to bottom, black, black);
+  background-size: 30px 30px;
   z-index: 0;
 }
 
-/* ---- marquee de logos: 3 trilhas com velocidades distintas ---- */
+/* ---- marquee de logos ---- */
 @keyframes marquee-x {
   from {
     transform: translateX(0);
@@ -131,368 +119,692 @@ body {
   animation: marquee-x 96s linear infinite;
 }
 
-/* ---- gradientes e texto ---- */
-.gradient-primary {
-  background-image: linear-gradient(135deg, #6d28d9, #2563eb);
+/* ---- texto ----
+   .gradient-text sobrevive só como nome: no sistema claro o destaque
+   é a própria tinta. Nada de gradiente. */
+.gradient-text {
+  color: var(--color-ink);
 }
 
-.gradient-text {
-  background-image: linear-gradient(120deg, #c4b5fd 0%, #818cf8 45%, #60a5fa 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* sublinhado laranja: o jeito seguro de a laranja tocar um título
+   sem virar cor de texto */
+.accent-underline {
+  box-shadow: inset 0 -0.28em 0 rgb(255 107 44 / 0.35);
 }
 
 .heading-tight {
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
 }
 
 /* ---- superfícies ---- */
 .glass {
-  background-color: rgb(255 255 255 / 0.04);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgb(255 255 255 / 0.07);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
 }
 
-/* card com borda-gradiente sutil que acende no hover */
 .card-lux {
   position: relative;
   border-radius: var(--radius-card);
-  background:
-    linear-gradient(rgb(13 12 26 / 0.92), rgb(10 10 20 / 0.96)) padding-box,
-    linear-gradient(150deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.03) 40%, rgb(109 40 217 / 0.25)) border-box;
-  border: 1px solid transparent;
-  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease;
 }
 
 .card-lux:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 20px 50px rgb(0 0 0 / 0.5),
-    0 0 40px rgb(109 40 217 / 0.18);
-  background:
-    linear-gradient(rgb(15 14 30 / 0.94), rgb(11 11 22 / 0.97)) padding-box,
-    linear-gradient(150deg, rgb(255 255 255 / 0.28), rgb(139 92 246 / 0.35) 40%, rgb(59 130 246 / 0.45)) border-box;
+  border-color: rgb(20 17 15 / 0.35);
 }
 
-/* painel fantasma do comparativo */
+/* card em destaque: borda de tinta, sem brilho */
+.card-featured {
+  border: 2px solid var(--color-ink);
+}
+
+/* card escuro — alterna com o claro no grid de recursos.
+   As ilustrações dentro dele se invertem sozinhas, para não
+   precisar de uma versão clara e outra escura de cada uma. */
+.card-dark {
+  background: var(--color-ink);
+  border-color: transparent;
+  color: #fff;
+}
+
+.card-dark:hover {
+  border-color: rgb(255 255 255 / 0.25);
+}
+
+/* o tile de ícone é preto: dentro do card escuro vira vidro, não bloco */
+.card-dark .icon-tile {
+  background-color: rgb(255 255 255 / 0.07);
+  border: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.card-dark .icon-tile svg {
+  color: #fff;
+}
+
+/* a linha-base das ilustrações era creme e cortava o card escuro */
+.card-dark .bg-border {
+  background-color: rgb(255 255 255 / 0.14);
+}
+
+/* superfícies e linhas claras do viz ficam translúcidas no escuro */
+.card-dark .bg-surface {
+  background-color: rgb(255 255 255 / 0.14);
+}
+
+.card-dark .border-border {
+  border-color: rgb(255 255 255 / 0.18);
+}
+
+/* a mesma textura de pontos do fundo do site, agora clara sobre o card */
+.card-dots::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(
+    circle at 1.5px 1.5px,
+    rgb(255 255 255 / 0.085) 1.7px,
+    transparent 0
+  );
+  background-size: 30px 30px;
+}
+
+.card-dots > * {
+  position: relative;
+  z-index: 1;
+}
+
 .ghost-panel {
   border-radius: var(--radius-panel);
-  border: 1px solid rgb(255 255 255 / 0.07);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 60%);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
 }
 
-/* tile de ícone glossy 3D */
 .icon-tile {
   border-radius: var(--radius-tile);
-  background-image: linear-gradient(145deg, #7c3aed, #2563eb);
-  box-shadow:
-    inset 0 1px 1px rgb(255 255 255 / 0.45),
-    inset 0 -6px 12px rgb(0 0 0 / 0.35),
-    0 12px 28px rgb(76 29 149 / 0.5);
+  background-color: var(--color-ink);
+  color: #fff;
 }
 
+/* .glow existia para acender cards no escuro — no claro não faz nada */
 .glow {
-  box-shadow:
-    0 0 60px rgb(109 40 217 / 0.3),
-    0 0 120px rgb(37 99 235 / 0.16);
+  box-shadow: none;
 }
 
 /* =========================================================
-   DESIGN SYSTEM — ESTRUTURA PADRÃO
-   Única fonte de verdade para layout, tipografia, botões,
-   superfícies e badges. Mudou aqui, mudou no site inteiro.
-   Documentação: docs/design-system.md
+   LAYOUT
    ========================================================= */
 
-/* ---- layout: seção e container ---- */
 .section {
   position: relative;
-  padding-block: 8rem; /* mobile */
+  padding-block: 3.5rem; /* 56px mobile */
 }
 
 @media (min-width: 640px) {
   .section {
-    padding-block: 11rem; /* desktop */
+    padding-block: 6rem; /* 96px desktop */
   }
+}
+
+/* faixa de superfície branca, para dar ritmo sem usar cor */
+.section-alt {
+  background-color: var(--color-surface);
+  border-block: 1px solid var(--color-border);
 }
 
 .wrap {
-  max-width: 72rem; /* 1152px */
+  max-width: 1120px;
   margin-inline: auto;
-  padding-inline: 1rem;
-}
-
-@media (min-width: 640px) {
-  .wrap {
-    padding-inline: 1.5rem;
-  }
+  padding-inline: 1.5rem;
 }
 
 /* ---- tipografia de seção ---- */
 .section-title {
-  letter-spacing: -0.04em;
-  font-weight: 800;
-  line-height: 1.05;
-  font-size: 2.25rem; /* mobile */
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  line-height: 1.1;
+  font-size: 1.75rem; /* 28px mobile */
+  color: var(--color-ink);
 }
 
 @media (min-width: 640px) {
   .section-title {
-    font-size: 3.75rem; /* desktop */
+    font-size: 2.25rem; /* 36px desktop */
   }
 }
 
 .section-sub {
   color: var(--color-text-muted);
-  font-size: 1rem;
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.65;
 }
 
-@media (min-width: 640px) {
-  .section-sub {
-    font-size: 1.125rem;
-  }
-}
-
-/* ---- badge padrão ---- */
+/* ---- badge ---- */
 .badge {
   display: inline-flex;
   align-items: center;
-  border-radius: var(--radius-badge);
-  border: 1px solid rgb(47 107 255 / 0.4);
-  background: rgb(47 107 255 / 0.05);
-  padding: 0.375rem 1rem;
-  font-size: 11px;
-  font-weight: 600;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: 0.375rem 0.875rem;
+  font-size: 12px;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: rgb(255 255 255 / 0.85);
-  box-shadow: 0 0 20px rgb(47 107 255 / 0.2);
-  backdrop-filter: blur(8px);
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
 }
 
-/* ---- botões: base + tamanhos + variantes ----
-   Uso: <a class="btn btn-sm btn-primary">  */
+/* selo de destaque: laranja com texto tinta — a combinação que aprova */
+.badge-accent {
+  border-color: transparent;
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+/* =========================================================
+   BOTÕES — raio 8px, altura 48px, peso 500
+   ========================================================= */
 .btn {
-  border-radius: 9999px;
+  border-radius: var(--radius-control);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  font-weight: 600;
+  font-weight: 500;
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    filter 0.25s ease;
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
 }
 
-/* tamanhos */
 .btn-sm {
-  padding: 0.5rem 1.25rem;
+  height: 40px;
+  padding-inline: 1rem;
   font-size: 0.875rem;
 }
 
 .btn-md {
-  padding: 0.875rem 1.75rem;
-  font-size: 0.875rem;
+  height: 44px;
+  padding-inline: 1.25rem;
+  font-size: 0.9375rem;
 }
 
 .btn-lg {
-  padding: 1rem 2.25rem;
-  font-size: 1rem;
+  height: 48px;
+  padding-inline: 1.5rem;
+  font-size: 0.9375rem;
 }
 
-/* variante primária: azul glossy (CTA principal em fundo escuro) */
+/* primária: tinta com texto branco */
 .btn-primary {
-  position: relative;
-  background-image: linear-gradient(180deg, #4f7dff 0%, #2f6bff 45%, #2450e0 100%);
+  background: var(--color-ink);
   color: #fff;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.55),
-    inset 0 -2px 6px rgb(0 0 0 / 0.25),
-    0 10px 30px rgb(47 107 255 / 0.4);
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.08);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.55),
-    inset 0 -2px 6px rgb(0 0 0 / 0.25),
-    0 14px 44px rgb(47 107 255 / 0.55);
+  background: #2a2522;
 }
 
-/* variante marca: gradiente violeta→índigo→azul */
-.btn-brand {
-  position: relative;
-  background-image: linear-gradient(150deg, #7c3aed 0%, #4f46e5 55%, #2563eb 100%);
-  color: #fff;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.45),
-    inset 0 -2px 6px rgb(0 0 0 / 0.3),
-    0 10px 30px rgb(109 40 217 / 0.45);
+/* laranja: SEMPRE com texto tinta */
+.btn-accent {
+  background: var(--color-accent);
+  color: var(--color-ink);
 }
 
-.btn-brand:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.1);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.45),
-    inset 0 -2px 6px rgb(0 0 0 / 0.3),
-    0 14px 44px rgb(109 40 217 / 0.6);
+.btn-accent:hover {
+  background: #f45f1f;
 }
 
-/* variante fantasma: vidro escuro (CTA secundário em fundo escuro) */
+/* secundária: contorno */
 .btn-ghost {
-  background: rgb(255 255 255 / 0.04);
-  border: 1px solid rgb(255 255 255 / 0.14);
-  color: #fff;
-  backdrop-filter: blur(8px);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-ink);
 }
 
 .btn-ghost:hover {
-  border-color: rgb(255 255 255 / 0.35);
-  background: rgb(255 255 255 / 0.08);
+  border-color: var(--color-ink);
 }
 
-/* variante branca: sobre superfícies com gradiente da marca */
+/* terciária: só texto com seta */
+.btn-link {
+  background: transparent;
+  color: var(--color-ink);
+  padding-inline: 0;
+}
+
+.btn-link:hover {
+  opacity: 0.65;
+}
+
+/* sobre o bloco escuro do CTA final */
 .btn-white {
   background: #fff;
-  color: var(--color-primary-from);
-  font-weight: 700;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+  color: var(--color-ink);
 }
 
 .btn-white:hover {
-  transform: scale(1.05);
+  background: #ede7e0;
 }
 
-/* variante vidro claro: sobre superfícies com gradiente da marca */
-.btn-glass {
-  background: rgb(255 255 255 / 0.15);
+/* aliases mantidos para não quebrar chamadas antigas */
+.btn-brand,
+.btn-blue {
+  background: var(--color-ink);
   color: #fff;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+}
+
+.btn-brand:hover,
+.btn-blue:hover {
+  background: #2a2522;
+}
+
+.btn-glass {
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.25);
 }
 
 .btn-glass:hover {
-  background: rgb(255 255 255 / 0.25);
+  background: rgb(255 255 255 / 0.2);
 }
 
-/* ---- superfícies da marca (header, card CTA, banner do footer) ---- */
-.surface-brand {
-  background-image: linear-gradient(150deg, #7c3aed 0%, #4f46e5 55%, #2563eb 100%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    0 10px 40px rgb(76 29 149 / 0.4);
-}
-
+/* =========================================================
+   SUPERFÍCIES DE MARCA — o único bloco escuro da página
+   ========================================================= */
+.surface-brand,
 .card-brand {
   border-radius: var(--radius-card);
-  background-image: linear-gradient(150deg, #7c3aed 0%, #4f46e5 55%, #2563eb 100%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    0 10px 40px rgb(47 107 255 / 0.35);
+  background: var(--color-ink);
+  color: #fff;
 }
 
-/* variante azul (banner do footer) */
 .card-accent {
   border-radius: var(--radius-card);
-  background-image: linear-gradient(160deg, #3d78ff 0%, #2f6bff 50%, #2456e6 100%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    0 10px 40px rgb(47 107 255 / 0.35);
+  background: var(--color-accent);
+  color: var(--color-ink);
 }
 
-/* ---- efeitos de luz ---- */
+/* barra flutuante do header — mesmo raio do botão, pelo mesmo token */
+.floating-bar {
+  border-radius: var(--radius-control);
+}
 
-/* arco de luz no horizonte, atrás do mockup */
-.light-arc {
+/* bloco escuro de largura total */
+.surface-dark {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+/* ---- logo flutuante do card de serviço ----
+   Anéis concêntricos saindo do ícone + flutuação. É o único ponto
+   da página com movimento contínuo, e por isso ele chama atenção. */
+.halo-ring {
   position: absolute;
   left: 50%;
-  transform: translateX(-50%);
-  width: 120%;
-  height: 220px;
-  border-radius: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  border: 1px solid rgb(20 17 15 / 0.35);
+  opacity: 0;
+  animation: halo 4.5s ease-out infinite;
+  pointer-events: none;
+}
+
+.halo-ring--ink {
+  border-color: rgb(20 17 15 / 0.16);
+}
+
+.halo-ring--2 {
+  animation-delay: 1.5s;
+}
+
+.halo-ring--3 {
+  animation-delay: 3s;
+}
+
+@keyframes halo {
+  0% {
+    width: 80px;
+    height: 80px;
+    opacity: 0.55;
+  }
+  100% {
+    width: 260px;
+    height: 260px;
+    opacity: 0;
+  }
+}
+
+/* véu embaçado na base da viewport — a página some por trás de um
+   desfoque em vez de cortar seco na borda inferior. */
+.bottom-blur {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  height: 110px;
+  z-index: 40;
+  pointer-events: none;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  mask-image: linear-gradient(to top, black 22%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black 22%, transparent 100%);
+}
+
+/* =========================================================
+   PISCADA LARANJA — a marca reage quando a luz chega nela.
+   Todas as animações abaixo compartilham o ciclo de 5s da luz
+   que corre na linha, por isso o acerto parece intencional.
+   ========================================================= */
+
+/* troca de logo: a versão coral aparece por cima no impacto */
+.logo-swap {
+  position: relative;
+  display: inline-flex;
+}
+
+.logo-swap > * {
+  display: block;
+}
+
+.logo-swap-coral {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: logo-blink 5s ease-out infinite;
+}
+
+@keyframes logo-blink {
+  0%,
+  76% {
+    opacity: 0;
+  }
+  86% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  99%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* brilho constante atrás da logo — só o suficiente para ela
+   não se perder no preto do card */
+.node-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 120px;
+  height: 120px;
+  border-radius: 9999px;
+  pointer-events: none;
   background: radial-gradient(
-    ellipse at center,
-    rgb(190 210 255 / 0.9) 0%,
-    rgb(99 130 255 / 0.45) 22%,
-    rgb(109 40 217 / 0.18) 45%,
+    circle,
+    rgb(255 107 44 / 0.3) 0%,
+    rgb(255 107 44 / 0.1) 45%,
     transparent 70%
   );
-  filter: blur(28px);
-  pointer-events: none;
+  filter: blur(14px);
 }
 
-/* base do mockup desvanece para o fundo */
-.fade-bottom {
-  mask-image: linear-gradient(to bottom, black 68%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 68%, transparent 100%);
-}
-
-.sparkle {
+/* clarão que estoura do nó quando a logo vira coral */
+.node-flare {
   position: absolute;
-  width: 3px;
-  height: 3px;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 190px;
+  height: 190px;
   border-radius: 9999px;
-  background: white;
-  box-shadow: 0 0 8px 1px rgb(255 255 255 / 0.8);
-  animation: var(--animate-twinkle);
   pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgb(255 107 44 / 0.85) 0%,
+    rgb(255 107 44 / 0.35) 32%,
+    transparent 68%
+  );
+  filter: blur(10px);
+  animation: node-flare 5s ease-out infinite;
 }
 
-/* cursor estilo Figma */
+@keyframes node-flare {
+  0%,
+  74% {
+    opacity: 0;
+    scale: 0.55;
+  }
+  82% {
+    opacity: 0.5;
+    scale: 0.85;
+  }
+  88% {
+    opacity: 1;
+    scale: 1;
+  }
+  94% {
+    opacity: 0.8;
+    scale: 1.08;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.18;
+  }
+}
+
+/* anel do nó: sem preenchimento nem borda — a luz atravessa ele.
+   Só acende no impacto, junto com o clarão. */
+.node-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  pointer-events: none;
+  animation: node-ring 5s ease-out infinite;
+}
+
+@keyframes node-ring {
+  0%,
+  78% {
+    border-color: transparent;
+  }
+  88% {
+    border-color: rgb(255 107 44 / 0.95);
+  }
+  94% {
+    border-color: rgb(255 107 44 / 0.6);
+  }
+  100% {
+    border-color: transparent;
+  }
+}
+
+/* tile acendendo em laranja no impacto. É o mesmo compasso do nó,
+   aplicado aos ícones em órbita, às marcas de canal e aos nós da API. */
+.pulse-tile {
+  animation: pulse-tile 5s ease-out infinite;
+}
+
+@keyframes pulse-tile {
+  0%,
+  78% {
+    border-color: rgb(255 255 255 / 0.14);
+    background-color: rgb(255 255 255 / 0.07);
+    box-shadow: none;
+  }
+  88% {
+    border-color: rgb(255 107 44 / 0.95);
+    background-color: rgb(255 107 44 / 0.2);
+    box-shadow: 0 0 20px rgb(255 107 44 / 0.55);
+  }
+  94% {
+    border-color: rgb(255 107 44 / 0.55);
+    background-color: rgb(255 107 44 / 0.1);
+    box-shadow: 0 0 10px rgb(255 107 44 / 0.25);
+  }
+  100% {
+    border-color: rgb(255 255 255 / 0.14);
+    background-color: rgb(255 255 255 / 0.07);
+    box-shadow: none;
+  }
+}
+
+/* precisa da mesma especificidade de .card-dark .icon-tile svg para vencer */
+.card-dark .pulse-tile svg {
+  animation: blink-accent 5s ease-out infinite;
+}
+
+/* pulso para formas desenhadas em SVG (árvore da API) */
+.svg-pulse {
+  animation: svg-pulse 5s ease-out infinite;
+}
+
+@keyframes svg-pulse {
+  0%,
+  78% {
+    filter: none;
+  }
+  88% {
+    filter: drop-shadow(0 0 9px rgb(255 107 44 / 0.95));
+  }
+  94% {
+    filter: drop-shadow(0 0 5px rgb(255 107 44 / 0.5));
+  }
+  100% {
+    filter: none;
+  }
+}
+
+/* o mesmo pulso, aplicado a ícone desenhado em currentColor */
+.blink-accent {
+  animation: blink-accent 5s ease-out infinite;
+}
+
+@keyframes blink-accent {
+  0%,
+  76% {
+    color: #fff;
+  }
+  82% {
+    color: var(--color-accent);
+  }
+  90% {
+    color: var(--color-accent);
+  }
+  97%,
+  100% {
+    color: #fff;
+  }
+}
+
+/* três canais acendendo em sequência, conforme a luz passa por eles */
+.blink-accent--1 {
+  animation-delay: -0.6s;
+}
+
+.blink-accent--2 {
+  animation-delay: -0.15s;
+}
+
+.blink-accent--3 {
+  animation-delay: 0.3s;
+}
+
+.logo-float {
+  animation: logo-float 6s ease-in-out infinite;
+}
+
+@keyframes logo-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+/* cursor estilo Figma — perdido na reescrita, restaurado */
 .figma-cursor {
   position: absolute;
-  animation: var(--animate-cursor-drift);
   pointer-events: none;
   z-index: 10;
 }
 
 .figma-label {
-  border-radius: 8px;
-  padding: 4px 10px;
+  border-radius: var(--radius-control);
+  padding: 3px 8px;
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #fff;
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.4);
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
-/* flicker de brilho (luz pulsante) */
-.flicker {
-  animation: flicker 4s ease infinite;
-  animation-delay: 2s;
+.node-ripple--2 {
+  display: none;
 }
 
-@keyframes flicker {
+/* =========================================================
+   EFEITOS
+   O sistema anterior vivia de brilho sobre preto. No claro,
+   quase tudo aqui é neutralizado de propósito.
+   ========================================================= */
+
+.light-arc,
+.sparkle,
+.breathe-glow,
+.beam-left,
+.beam-right,
+.node-ripple,
+.lupa-beam {
+  display: none;
+}
+
+.fade-bottom {
+  mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+}
+
+.flicker,
+.node-glow,
+.node-logo,
+.stage-hit--1,
+.stage-hit--2,
+.stage-hit--3 {
+  animation: none;
+}
+
+/* ícones em órbita acendem junto com o nó */
+.orbit-hit {
+  animation: orbit-glow 5s ease-out infinite;
+}
+
+@keyframes orbit-glow {
   0%,
+  78% {
+    filter: none;
+  }
+  88% {
+    filter: drop-shadow(0 0 9px rgb(255 107 44 / 0.95));
+  }
+  94% {
+    filter: drop-shadow(0 0 5px rgb(255 107 44 / 0.55));
+  }
   100% {
-    filter: brightness(1);
-  }
-  86% {
-    filter: brightness(1);
-  }
-  86.25% {
-    filter: brightness(1.8) saturate(2);
-  }
-  87% {
-    filter: brightness(1.3);
-  }
-  88.5% {
-    filter: brightness(3);
-  }
-  95% {
-    filter: brightness(1);
+    filter: none;
   }
 }
 
-/* luz correndo DENTRO da linha (técnica da referência: gradiente largo
-   confinado num trilho fino com overflow hidden) */
+/* trilho de luz das ilustrações: vira um traço laranja discreto */
 .line-track {
   position: absolute;
   left: 0;
@@ -504,25 +816,37 @@ body {
 }
 
 .line-track--glow {
-  height: 8px;
-  filter: blur(5px);
-  opacity: 0.8;
-  mix-blend-mode: plus-lighter;
+  display: none;
 }
 
-.line-light-l {
+.line-light-l,
+.line-light-r,
+.journey-light {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 90px;
+  /* relativo, não 90px: com largura fixa o ponto de cruzamento
+     mudava junto com a largura do card e a sincronia quebrava */
+  width: 26%;
   background: linear-gradient(
     to right,
     transparent 1%,
-    #3183ff 40%,
-    #3183ff 60%,
+    rgb(255 107 44 / 0.8) 40%,
+    rgb(255 107 44 / 0.8) 60%,
     transparent 100%
   );
-  animation: luz-lat-esq 5s ease-out infinite;
+}
+
+.line-light-l {
+  animation: luz-lat-esq 5s linear infinite;
+}
+
+.line-light-r {
+  animation: luz-lat-dir 5s linear infinite;
+}
+
+.journey-light {
+  animation: journey-light 5s linear infinite;
 }
 
 @keyframes luz-lat-esq {
@@ -530,33 +854,22 @@ body {
     left: -8%;
     opacity: 0;
   }
-  10% {
+  8% {
     left: 0%;
     opacity: 1;
   }
-  90% {
+  88% {
     left: 42%;
     opacity: 1;
   }
-  100% {
-    left: 45%;
+  94% {
+    left: 42%;
     opacity: 0;
   }
-}
-
-.line-light-r {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 90px;
-  background: linear-gradient(
-    to right,
-    transparent 1%,
-    #8249fc 40%,
-    #8249fc 60%,
-    transparent 100%
-  );
-  animation: luz-lat-dir 5s ease-out infinite;
+  100% {
+    left: 42%;
+    opacity: 0;
+  }
 }
 
 @keyframes luz-lat-dir {
@@ -564,222 +877,61 @@ body {
     right: -8%;
     opacity: 0;
   }
-  10% {
+  8% {
     right: 0%;
     opacity: 1;
   }
-  90% {
+  88% {
     right: 42%;
     opacity: 1;
   }
-  100% {
-    right: 45%;
-    opacity: 0;
-  }
-}
-
-/* pulsos de luz viajando pela linha até o nó central */
-.beam-left {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 3px;
-  border-radius: 9999px;
-  background: linear-gradient(to right, transparent, #3183ff);
-  box-shadow: 0 0 14px rgb(49 131 255 / 0.9);
-  pointer-events: none;
-  animation: beam-left 4s ease-in-out infinite;
-}
-
-@keyframes beam-left {
-  0% {
-    left: 4%;
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  85% {
-    left: 40%;
-    opacity: 1;
-  }
-  100% {
-    left: 44%;
-    opacity: 0;
-  }
-}
-
-.beam-right {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 3px;
-  border-radius: 9999px;
-  background: linear-gradient(to left, transparent, #8249fc);
-  box-shadow: 0 0 14px rgb(130 73 252 / 0.9);
-  pointer-events: none;
-  animation: beam-right 4s ease-in-out infinite;
-}
-
-@keyframes beam-right {
-  0% {
-    right: 4%;
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  85% {
-    right: 40%;
-    opacity: 1;
-  }
-  100% {
-    right: 44%;
-    opacity: 0;
-  }
-}
-
-/* luz que respira */
-.breathe-glow {
-  animation: breathe 8s ease-in-out infinite;
-  mix-blend-mode: plus-lighter;
-  pointer-events: none;
-}
-
-@keyframes breathe {
-  0%,
-  100% {
-    transform: scale(0.4);
-    opacity: 0;
-  }
-  50% {
-    transform: scale(1.15);
-    opacity: 0.5;
-  }
-}
-
-/* feixe horizontal tipo lupa */
-.lupa-beam {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  width: 90px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    rgb(255 255 255 / 0.13),
-    transparent
-  );
-  pointer-events: none;
-  animation: lupa 5s ease-in-out infinite;
-}
-
-@keyframes lupa {
-  0%,
-  100% {
-    left: -20%;
-  }
-  50% {
-    left: 95%;
-  }
-}
-
-/* nó central acende quando as luzes chegam (sincronizado com o ciclo de 5s) */
-.node-glow {
-  animation: node-hit 5s ease-out infinite;
-}
-
-@keyframes node-hit {
-  0%,
-  78% {
-    box-shadow: 0 0 40px rgb(49 131 255 / 0.35);
-    border-color: rgb(101 168 255 / 0.4);
-    transform: scale(1);
-  }
-  92% {
-    box-shadow:
-      0 0 70px rgb(49 131 255 / 0.9),
-      0 0 130px rgb(130 73 252 / 0.55);
-    border-color: rgb(160 200 255 / 0.95);
-    transform: scale(1.05);
-  }
-  100% {
-    box-shadow: 0 0 40px rgb(49 131 255 / 0.35);
-    border-color: rgb(101 168 255 / 0.4);
-    transform: scale(1);
-  }
-}
-
-/* onda de choque saindo do nó no momento do impacto */
-.node-ripple {
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  border: 1px solid rgb(130 73 252 / 0.9);
-  opacity: 0;
-  pointer-events: none;
-  animation: node-ripple 5s ease-out infinite;
-}
-
-.node-ripple--2 {
-  animation-delay: 0.18s;
-  border-color: rgb(49 131 255 / 0.8);
-}
-
-@keyframes node-ripple {
-  0%,
-  90% {
-    transform: scale(1);
-    opacity: 0;
-  }
-  93% {
-    opacity: 0.7;
-  }
-  100% {
-    transform: scale(2.1);
-    opacity: 0;
-  }
-}
-
-/* apps ao redor reagem ao impacto */
-.orbit-hit {
-  animation: orbit-hit 5s ease-out infinite;
-}
-
-@keyframes orbit-hit {
-  0%,
-  86% {
-    filter: brightness(1);
-  }
   94% {
-    filter: brightness(1.45) saturate(1.3);
+    right: 42%;
+    opacity: 0;
   }
   100% {
-    filter: brightness(1);
+    right: 42%;
+    opacity: 0;
   }
 }
 
-.node-logo {
-  animation: logo-hit 5s ease-out infinite;
+@keyframes journey-light {
+  0% {
+    left: -14%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  88% {
+    left: 94%;
+    opacity: 1;
+  }
+  100% {
+    left: 104%;
+    opacity: 0;
+  }
 }
 
-@keyframes logo-hit {
+/* flutuação sutil mantida — é movimento, não brilho */
+.float-a {
+  animation: float-el 4s ease-in-out infinite;
+}
+
+.float-b {
+  animation: float-el 6s ease-in-out infinite;
+}
+
+@keyframes float-el {
   0%,
-  80% {
-    filter: brightness(1);
-  }
-  92% {
-    filter: brightness(2.4) saturate(1.6)
-      drop-shadow(0 0 14px rgb(130 73 252 / 0.95));
-  }
   100% {
-    filter: brightness(1);
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
   }
 }
 
-/* card kanban atravessando o quadro (floatjul da referência) */
 .drift-card {
   animation: drift-x 7s ease-in-out infinite;
 }
@@ -803,114 +955,6 @@ body {
   }
 }
 
-/* flutuação de elementos dentro dos cards */
-.float-a {
-  animation: float-el 4s ease-in-out infinite;
-}
-
-.float-b {
-  animation: float-el 6s ease-in-out infinite;
-}
-
-@keyframes float-el {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(10px);
-  }
-}
-
-/* jornada de compra: luz atravessa a linha inteira passando pelas etapas */
-.journey-light {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 90px;
-  background: linear-gradient(
-    to right,
-    transparent 1%,
-    #3183ff 40%,
-    #8249fc 60%,
-    transparent 100%
-  );
-  animation: journey-light 5s ease-in-out infinite;
-}
-
-@keyframes journey-light {
-  0% {
-    left: -14%;
-    opacity: 0;
-  }
-  8% {
-    opacity: 1;
-  }
-  88% {
-    left: 94%;
-    opacity: 1;
-  }
-  100% {
-    left: 104%;
-    opacity: 0;
-  }
-}
-
-/* etapas acendem quando a luz passa por elas (ciclo de 5s da journey-light) */
-.stage-hit--1 {
-  animation: stage-hit-1 5s ease-out infinite;
-}
-
-@keyframes stage-hit-1 {
-  0%,
-  12% {
-    filter: brightness(1);
-  }
-  20% {
-    filter: brightness(1.5) saturate(1.35);
-  }
-  32%,
-  100% {
-    filter: brightness(1);
-  }
-}
-
-.stage-hit--2 {
-  animation: stage-hit-2 5s ease-out infinite;
-}
-
-@keyframes stage-hit-2 {
-  0%,
-  42% {
-    filter: brightness(1);
-  }
-  52% {
-    filter: brightness(1.5) saturate(1.35);
-  }
-  64%,
-  100% {
-    filter: brightness(1);
-  }
-}
-
-.stage-hit--3 {
-  animation: stage-hit-3 5s ease-out infinite;
-}
-
-@keyframes stage-hit-3 {
-  0%,
-  80% {
-    filter: brightness(1);
-  }
-  90% {
-    filter: brightness(1.6) saturate(1.4);
-  }
-  100% {
-    filter: brightness(1);
-  }
-}
-
-/* selo de cupom pipocando do disparo no fim da jornada */
 .coupon-pop {
   opacity: 0;
   animation: coupon-pop 5s ease-out infinite;
@@ -933,6 +977,126 @@ body {
   100% {
     opacity: 0;
     transform: translate(-50%, -10px) scale(0.95);
+  }
+}
+
+
+/* animation é shorthand: um elemento com .pulse-tile E .float-* perdia
+   uma das duas. Aqui as duas são declaradas juntas, depois de ambas. */
+.pulse-tile.float-a {
+  animation:
+    pulse-tile 5s ease-out infinite,
+    float-el 4s ease-in-out infinite;
+}
+
+.pulse-tile.float-b {
+  animation:
+    pulse-tile 5s ease-out infinite,
+    float-el 6s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   CANAIS — a luz entra no ícone e sai do outro lado.
+   Para isso o tile é OPACO (esconde o rastro por trás) e cada
+   um acende no instante em que a luz cruza a sua posição.
+   Com justify-around e 3 itens, eles ficam em 1/6, 3/6 e 5/6 da
+   largura; descontando a meia-largura do facho, a luz cruza cada
+   um em ~14%, ~42% e ~69% do ciclo de 5s.
+   O ícone usa currentColor e herda a cor do tile — por isso estes
+   tiles NÃO levam .icon-tile, cuja regra fixaria o svg em branco.
+   ========================================================= */
+.channel-tile {
+  border-radius: var(--radius-tile);
+  background-color: var(--color-ink);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  color: #fff;
+}
+
+.channel-tile--1 {
+  animation: ch-pulse-1 5s linear infinite;
+}
+
+.channel-tile--2 {
+  animation: ch-pulse-2 5s linear infinite;
+}
+
+.channel-tile--3 {
+  animation: ch-pulse-3 5s linear infinite;
+}
+
+@keyframes ch-pulse-1 {
+  0%,
+  13% {
+    color: #fff;
+    border-color: rgb(255 255 255 / 0.14);
+    box-shadow: none;
+  }
+  20.7% {
+    color: var(--color-accent);
+    border-color: rgb(255 107 44 / 0.95);
+    box-shadow: 0 0 22px rgb(255 107 44 / 0.6);
+  }
+  26% {
+    color: var(--color-accent);
+    border-color: rgb(255 107 44 / 0.5);
+    box-shadow: 0 0 10px rgb(255 107 44 / 0.25);
+  }
+  34%,
+  100% {
+    color: #fff;
+    border-color: rgb(255 255 255 / 0.14);
+    box-shadow: none;
+  }
+}
+
+@keyframes ch-pulse-2 {
+  0%,
+  34% {
+    color: #fff;
+    border-color: rgb(255 255 255 / 0.14);
+    box-shadow: none;
+  }
+  41.5% {
+    color: var(--color-accent);
+    border-color: rgb(255 107 44 / 0.95);
+    box-shadow: 0 0 22px rgb(255 107 44 / 0.6);
+  }
+  47% {
+    color: var(--color-accent);
+    border-color: rgb(255 107 44 / 0.5);
+    box-shadow: 0 0 10px rgb(255 107 44 / 0.25);
+  }
+  55%,
+  100% {
+    color: #fff;
+    border-color: rgb(255 255 255 / 0.14);
+    box-shadow: none;
+  }
+}
+
+@keyframes ch-pulse-3 {
+  0%,
+  54% {
+    color: #fff;
+    border-color: rgb(255 255 255 / 0.14);
+    box-shadow: none;
+  }
+  62.4% {
+    color: var(--color-accent);
+    border-color: rgb(255 107 44 / 0.95);
+    box-shadow: 0 0 22px rgb(255 107 44 / 0.6);
+  }
+  68% {
+    color: var(--color-accent);
+    border-color: rgb(255 107 44 / 0.5);
+    box-shadow: 0 0 10px rgb(255 107 44 / 0.25);
+  }
+  76%,
+  100% {
+    color: #fff;
+    border-color: rgb(255 255 255 / 0.14);
+    box-shadow: none;
   }
 }
 

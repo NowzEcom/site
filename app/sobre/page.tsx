@@ -33,7 +33,7 @@ export default function SobrePage() {
           className="pointer-events-none absolute -left-[420px] top-[-120px] h-[900px] w-[700px] rounded-full opacity-50 blur-3xl"
           style={{
             background:
-              "radial-gradient(ellipse at center, rgba(109,40,217,0.5) 0%, rgba(76,29,149,0.2) 45%, transparent 70%)",
+              "none",
           }}
         />
         <div
@@ -41,7 +41,7 @@ export default function SobrePage() {
           className="pointer-events-none absolute -right-[420px] top-[-80px] h-[900px] w-[700px] rounded-full opacity-50 blur-3xl"
           style={{
             background:
-              "radial-gradient(ellipse at center, rgba(88,28,135,0.5) 0%, rgba(37,99,235,0.15) 50%, transparent 70%)",
+              "none",
           }}
         />
         {sparkles.map((s, i) => (
@@ -76,7 +76,7 @@ export default function SobrePage() {
               {sobre.paragraphs.map((paragraph) => (
                 <p
                   key={paragraph.slice(0, 40)}
-                  className="text-base leading-relaxed text-white/75 sm:text-lg"
+                  className="text-base leading-relaxed text-text-muted sm:text-lg"
                 >
                   {paragraph}
                 </p>
@@ -86,15 +86,15 @@ export default function SobrePage() {
 
           {/* citação de posicionamento — painel iluminado, como o comparativo */}
           <Reveal delay={0.15}>
-            <div className="ghost-panel relative mx-auto mt-14 max-w-3xl border-white/15 p-10 shadow-[0_0_60px_rgba(109,40,217,0.15)] sm:p-12">
+            <div className="ghost-panel relative mx-auto mt-14 max-w-3xl border-border p-10  sm:p-12">
               <div
                 aria-hidden
-                className="pointer-events-none absolute -top-px left-[15%] right-[15%] h-px bg-gradient-to-r from-transparent via-violet-300/70 to-transparent"
+                className="pointer-events-none absolute -top-px left-[15%] right-[15%] h-px bg-gradient-to-r from-transparent text-accent to-transparent"
               />
               <span className="icon-tile flex h-11 w-11 items-center justify-center">
-                <Quote size={18} className="text-white" />
+                <Quote size={18} className="text-ink" />
               </span>
-              <p className="heading-tight mt-6 text-xl font-bold leading-relaxed text-white sm:text-2xl">
+              <p className="heading-tight mt-6 text-xl font-bold leading-relaxed text-ink sm:text-2xl">
                 &ldquo;{sobre.quote}&rdquo;
               </p>
             </div>
@@ -112,7 +112,7 @@ export default function SobrePage() {
             {sobre.values.map((value, i) => (
               <Reveal key={value.title} delay={i * 0.1}>
                 <div className="card-lux h-full p-7">
-                  <h3 className="text-lg font-extrabold text-white">
+                  <h3 className="text-lg font-semibold text-ink">
                     {value.title}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-text-muted">
@@ -125,7 +125,7 @@ export default function SobrePage() {
 
           <Reveal delay={0.3}>
             <div className="card-brand glow mx-auto mt-16 flex max-w-3xl flex-col items-center gap-6 p-10 text-center sm:flex-row sm:justify-between sm:text-left">
-              <p className="text-lg font-semibold leading-relaxed text-white">
+              <p className="text-lg font-semibold leading-relaxed text-ink">
                 Quer ver a plataforma funcionando com a sua loja?
               </p>
               <a href="/demo" className="btn btn-md btn-white shrink-0">

@@ -5,7 +5,7 @@ import { CalendarDays, CheckCircle2 } from "lucide-react";
 import { demo } from "@/data/content";
 
 const fieldClass =
-  "w-full rounded-tile border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/35 backdrop-blur transition-colors focus:border-accent-blue/60 focus:outline-none";
+  "w-full rounded-tile border border-border bg-surface px-4 py-3 text-sm text-ink placeholder:text-text-muted backdrop-blur transition-colors focus:border-accent/60 focus:outline-none";
 
 export default function DemoForm() {
   const [sent, setSent] = useState(false);
@@ -13,8 +13,8 @@ export default function DemoForm() {
   if (sent) {
     return (
       <div className="glass flex flex-col items-center gap-4 p-10 text-center">
-        <CheckCircle2 size={40} className="text-emerald-400" />
-        <p className="text-base leading-relaxed text-white/90">
+        <CheckCircle2 size={40} strokeWidth={1.5} className="text-ink" />
+        <p className="text-base leading-relaxed text-text-muted">
           {demo.form.success}
         </p>
       </div>
@@ -54,7 +54,7 @@ export default function DemoForm() {
         name="revenue"
         required
         defaultValue=""
-        className={`${fieldClass} appearance-none [&>option]:bg-bg-alt`}
+        className={`${fieldClass} appearance-none [&>option]:bg-surface`}
       >
         <option value="" disabled>
           {demo.form.revenue}

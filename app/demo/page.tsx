@@ -24,7 +24,7 @@ export default function DemoPage() {
           className="pointer-events-none absolute -left-[300px] top-1/4 h-[600px] w-[600px] rounded-full opacity-25 blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, rgba(109,40,217,0.5) 0%, transparent 70%)",
+              "none",
           }}
         />
 
@@ -44,10 +44,10 @@ export default function DemoPage() {
                 {demo.bullets.map((bullet) => (
                   <li
                     key={bullet}
-                    className="flex items-start gap-3 text-[15px] text-white/85"
+                    className="flex items-start gap-3 text-[15px] text-text-muted"
                   >
                     <span className="icon-tile mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center !rounded-full">
-                      <Check size={11} className="text-white" />
+                      <Check size={11} className="text-ink" />
                     </span>
                     {bullet}
                   </li>

@@ -17,17 +17,17 @@ export default function Faq() {
         className="pointer-events-none absolute -left-[300px] top-1/3 h-[600px] w-[600px] rounded-full opacity-20 blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, rgba(109,40,217,0.5) 0%, transparent 70%)",
+            "none",
         }}
       />
 
       <div className="wrap relative">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
           {/* coluna esquerda — fixa */}
-          <Reveal>
+          <Reveal from="left">
             <div className="lg:sticky lg:top-32">
               <Badge>{faq.badge}</Badge>
-              <h2 className="heading-tight mt-7 text-4xl font-extrabold leading-[1.06] sm:text-5xl">
+              <h2 className="heading-tight mt-7 text-4xl font-semibold leading-[1.06] sm:text-5xl">
                 {faq.titleLine1}
                 <br />
                 <span className="gradient-text">{faq.titleLine2}</span>
@@ -46,13 +46,13 @@ export default function Faq() {
           </Reveal>
 
           {/* coluna direita — acordeão editorial */}
-          <Reveal delay={0.15}>
-            <div className="border-t border-white/10">
+          <Reveal delay={0.15} from="right">
+            <div className="border-t border-border">
               {faq.items.map((item, i) => {
                 const isOpen = openIndex === i;
                 const number = String(i + 1).padStart(2, "0");
                 return (
-                  <div key={item.q} className="border-b border-white/10">
+                  <div key={item.q} className="border-b border-border">
                     <button
                       type="button"
                       onClick={() => setOpenIndex(isOpen ? null : i)}
@@ -61,7 +61,7 @@ export default function Faq() {
                     >
                       <span
                         className={`font-mono text-xs font-bold tracking-wider transition-colors ${
-                          isOpen ? "text-accent-blue" : "text-white/30"
+                          isOpen ? "text-ink" : "text-text-muted"
                         }`}
                       >
                         {number}
@@ -69,8 +69,8 @@ export default function Faq() {
                       <span
                         className={`flex-1 text-[15px] font-semibold leading-snug transition-colors sm:text-base ${
                           isOpen
-                            ? "text-white"
-                            : "text-white/65 group-hover:text-white"
+                            ? "text-ink"
+                            : "text-text-muted group-hover:text-ink"
                         }`}
                       >
                         {item.q}
@@ -80,8 +80,8 @@ export default function Faq() {
                         transition={{ duration: 0.25, ease: "easeOut" }}
                         className={`flex h-7 w-7 shrink-0 translate-y-1 items-center justify-center rounded-full border transition-colors ${
                           isOpen
-                            ? "border-accent-blue/60 bg-accent-blue/10 text-accent-blue"
-                            : "border-white/15 text-white/50 group-hover:border-white/35 group-hover:text-white"
+                            ? "border-accent bg-accent text-ink"
+                            : "border-border text-text-muted group-hover:border-border group-hover:text-ink"
                         }`}
                       >
                         <Plus size={14} />
@@ -101,7 +101,7 @@ export default function Faq() {
                               aria-hidden
                               className="w-[26px] shrink-0 sm:w-[30px]"
                             />
-                            <p className="max-w-xl border-l-2 border-violet-500/40 pl-5 text-sm leading-relaxed text-text-muted">
+                            <p className="max-w-xl border-l-2 border-accent pl-5 text-sm leading-relaxed text-text-muted">
                               {item.a}
                             </p>
                           </div>

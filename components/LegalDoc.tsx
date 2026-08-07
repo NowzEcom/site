@@ -26,13 +26,13 @@ export default function LegalDoc({ doc }: LegalDocProps) {
             <div className="mt-12 space-y-10">
               {doc.sections.map((section, i) => (
                 <Reveal key={section.heading} delay={Math.min(i * 0.05, 0.3)}>
-                  <h2 className="text-xl font-extrabold text-white">
+                  <h2 className="text-xl font-semibold text-ink">
                     {section.heading}
                   </h2>
                   {section.paragraphs.map((paragraph) => (
                     <p
                       key={paragraph.slice(0, 40)}
-                      className="mt-3 text-[15px] leading-relaxed text-white/70"
+                      className="mt-3 text-[15px] leading-relaxed text-text-muted"
                     >
                       {paragraph}
                     </p>
