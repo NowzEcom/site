@@ -50,7 +50,9 @@ export default function ParceirosPage() {
                 <Reveal key={benefit.title} delay={i * 0.1}>
                   <div className="card-lux h-full p-7">
                     <span className="icon-tile flex h-11 w-11 items-center justify-center">
-                      <Icon size={19} className="text-ink" />
+                      {/* .icon-tile tem fundo tinta e já define color:#fff.
+                          Com text-ink o ícone sumia no próprio tile. */}
+                      <Icon size={19} />
                     </span>
                     <h3 className="mt-5 text-lg font-semibold text-ink">
                       {benefit.title}

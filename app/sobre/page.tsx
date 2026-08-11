@@ -93,7 +93,8 @@ export default function SobrePage() {
                 className="pointer-events-none absolute -top-px left-[15%] right-[15%] h-px bg-gradient-to-r from-transparent text-accent to-transparent"
               />
               <span className="icon-tile flex h-11 w-11 items-center justify-center">
-                <Quote size={18} className="text-ink" />
+                {/* mesmo caso: sem override, herda o branco do tile */}
+                <Quote size={18} />
               </span>
               <p className="heading-tight mt-6 text-xl font-bold leading-relaxed text-ink sm:text-2xl">
                 &ldquo;{sobre.quote}&rdquo;

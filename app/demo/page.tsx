@@ -48,7 +48,10 @@ export default function DemoPage() {
                     className="flex items-start gap-3 text-[15px] text-text-muted"
                   >
                     <span className="icon-tile mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center !rounded-full">
-                      <Check size={11} className="text-ink" />
+                      {/* sem className: o ícone usa currentColor e herda
+                          o branco que .icon-tile define. Com text-ink
+                          ficava preto sobre o fundo preto do tile. */}
+                      <Check size={11} strokeWidth={3} />
                     </span>
                     {bullet}
                   </li>

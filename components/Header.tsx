@@ -63,11 +63,9 @@ export default function Header() {
           </a>
         </div>
 
-        {/* mobile: wordmark + botão, sem hambúrguer no lugar do CTA */}
-        <div className="flex items-center gap-3 md:hidden">
-          <a href={nav.ctaHref} className="btn btn-sm btn-accent">
-            {nav.ctaLabel}
-          </a>
+        {/* mobile: só o hambúrguer. O CTA saiu da barra e virou botão
+            dentro do menu, onde tem largura para respirar. */}
+        <div className="flex items-center md:hidden">
           <button
             type="button"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -95,13 +93,25 @@ export default function Header() {
                 {link.label}
               </a>
             ))}
-            <a
-              href={nav.loginHref}
-              onClick={() => setOpen(false)}
-              className="text-base text-white hover:text-accent"
-            >
-              {nav.loginLabel}
-            </a>
+            {/* ações, separadas da navegação por um filete.
+                btn-md dá 44px de altura — o alvo de toque que os
+                links de 24px do menu não tinham. */}
+            <div className="mt-1 flex flex-col gap-2.5 border-t border-white/12 pt-4">
+              <a
+                href={nav.ctaHref}
+                onClick={() => setOpen(false)}
+                className="btn btn-md btn-accent w-full"
+              >
+                {nav.ctaLabel}
+              </a>
+              <a
+                href={nav.loginHref}
+                onClick={() => setOpen(false)}
+                className="btn btn-md btn-glass w-full"
+              >
+                {nav.loginLabel}
+              </a>
+            </div>
           </nav>
         </div>
       )}
