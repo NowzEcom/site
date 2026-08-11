@@ -57,8 +57,11 @@ export default function PlansPricing() {
           const monthlyNow = hasPrice
             ? plan.monthly! * (1 - billing.discount)
             : 0;
-          const fullYear = hasPrice ? plan.monthly! * 12 : 0;
-          const yearNow = monthlyNow * 12;
+          /* tudo calculado sobre os meses do ciclo escolhido, não
+             sobre 12 fixos — senão o semestral anuncia o dobro. */
+          const meses = billing.meses;
+          const cheioNoCiclo = hasPrice ? plan.monthly! * meses : 0;
+          const cobrancaAgora = monthlyNow * meses;
 
           return (
             <Reveal key={plan.name} delay={i * 0.07}>
@@ -112,7 +115,7 @@ export default function PlansPricing() {
                             : "invisible"
                         }`}
                       >
-                        De {brl.format(fullYear)}
+                        De {brl.format(cheioNoCiclo)}
                       </p>
                       <div className="mt-1 flex items-baseline gap-1">
                         <span
@@ -122,22 +125,29 @@ export default function PlansPricing() {
                         >
                           {brl.format(monthlyNow)}
                         </span>
+                        {/* o "/mês" precisa dizer de qual ciclo, senão o
+                            número grande é lido como cobrança mensal */}
                         <span
                           className={`text-sm ${
                             isBrand ? "text-white/70" : "text-text-muted"
                           }`}
                         >
-                          /mês
+                          {billing.discount > 0
+                            ? `/mês no ${billing.label.toLowerCase()}`
+                            : "/mês"}
                         </span>
                       </div>
+                      {/* o valor realmente cobrado sai de 12px cinza para
+                          14px na cor do texto: é a informação que decide
+                          a compra e estava em corpo de nota de rodapé */}
                       <p
-                        className={`mt-2.5 text-[12px] leading-relaxed ${
-                          isBrand ? "text-white/60" : "text-text-muted"
+                        className={`mt-2.5 text-sm font-medium leading-relaxed ${
+                          isBrand ? "text-white/85" : "text-ink"
                         }`}
                       >
                         {billing.discount > 0
-                          ? `à vista · ${brl.format(yearNow)}/ano · sem juros`
-                          : "cobrança mensal · sem fidelidade"}
+                          ? `Você paga ${brl.format(cobrancaAgora)} à vista, a cada ${meses} meses`
+                          : "Cobrança mensal, sem fidelidade"}
                       </p>
                     </>
                   ) : (

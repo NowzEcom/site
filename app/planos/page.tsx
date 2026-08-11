@@ -15,23 +15,13 @@ export const metadata: Metadata = {
     "Um plano para cada fase da sua operação. Escolha o ciclo de cobrança e comece hoje.",
 };
 
-const garantias = [
-  {
-    icon: ShieldCheck,
-    title: "Sem fidelidade",
-    text: "Cancele quando quiser. O acesso continua até o fim do período pago.",
-  },
-  {
-    icon: CreditCard,
-    title: "Sem taxa por venda",
-    text: "Você paga só a assinatura. O dinheiro das vendas vai direto para você.",
-  },
-  {
-    icon: Headphones,
-    title: "Suporte humano",
-    text: "Atendimento de gente de verdade em todos os planos, sem robô no meio.",
-  },
-];
+/* texto em data/content.ts (plans.garantias); aqui só os ícones, na
+   mesma ordem */
+const iconesGarantia = [ShieldCheck, CreditCard, Headphones];
+const garantias = plans.garantias.map((g, i) => ({
+  ...g,
+  icon: iconesGarantia[i],
+}));
 
 export default function PlanosPage() {
   return (

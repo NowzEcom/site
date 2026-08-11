@@ -20,11 +20,11 @@ export const nav = {
 };
 
 export const hero = {
-  badge: "SUA LOJA PROFISSIONAL, SEM TAXA SOBRE VENDA",
+  badge: "A NOWZECOM NÃO COBRA COMISSÃO SOBRE AS SUAS VENDAS",
   titleLine1: "Crie sua loja e venda do jeito",
   titleLine2: "que o Brasil já compra.",
   subtitle:
-    "Pelo WhatsApp, com Pix ou checkout externo — você escolhe. O dinheiro cai direto na sua conta.",
+    "Pelo WhatsApp, com Pix ou checkout externo — você escolhe. O dinheiro das vendas vai para os seus provedores, nunca para a gente.",
   paragraph:
     "Vitrine com a sua marca e domínio próprio, catálogo completo, pedidos e clientes em um painel só. A Nowzecom nunca fica no meio do seu dinheiro.",
   ctaPrimary: "Criar minha loja",
@@ -57,7 +57,7 @@ export const features = [
   {
     icon: "boxes",
     eyebrow: "CATÁLOGO COMPLETO",
-    title: "Catálogo estilo Shopify",
+    title: "Catálogo profissional completo",
     description:
       "Variantes com opções e combinações, estoque por variante, múltiplas imagens, preço promocional e importação por CSV.",
   },
@@ -97,8 +97,8 @@ export const comparison = {
   ourTitle: "Nowzecom",
   ourSubtitle: "Você vende do seu jeito.",
   ourPoints: [
-    "Checkout plugável: WhatsApp, Pix ou checkout externo",
-    "Dinheiro direto na sua conta — sem intermediário",
+    "Finalize no WhatsApp, com Pix ou por checkout externo",
+    "O dinheiro vai para os seus provedores, não para a plataforma",
     "Tema com editor, cor da marca e domínio próprio",
     "Catálogo profissional com variantes e multicanais",
   ],
@@ -163,11 +163,14 @@ export const plans = {
   titleLine1: "Um plano para cada",
   titleLine2: "fase da sua operação.",
   subtitle:
-    "Tudo que você precisa para vender com escala e estrutura. Sem fidelidade, sem surpresa no boleto.",
+    "Tudo que você precisa para vender com escala e estrutura. Sem fidelidade e sem comissão sobre as suas vendas.",
+  /* `meses` é quantos meses entram em cada cobrança. Sem isso o card
+     calculava sempre 12 meses e anunciava "à vista /ano" também no
+     semestral, onde a cobrança é de 6. */
   billing: [
-    { key: "anual", label: "Anual", discount: 0.28 },
-    { key: "semestral", label: "Semestral", discount: 0.17 },
-    { key: "mensal", label: "Mensal", discount: 0 },
+    { key: "anual", label: "Anual", discount: 0.28, meses: 12 },
+    { key: "semestral", label: "Semestral", discount: 0.17, meses: 6 },
+    { key: "mensal", label: "Mensal", discount: 0, meses: 1 },
   ],
   items: [
     {
@@ -194,8 +197,8 @@ export const plans = {
         "Tudo do Starter",
         "Até 5.000 pedidos/mês",
         "Até 10 membros da equipe",
-        "Automação de campanhas",
-        "Integração com marketplaces",
+        "Cupons de desconto e avaliações de produto",
+        "Publicação no Google, Meta, Pinterest e TikTok",
         "Integrações via API e Webhook",
         "Suporte por chat e e-mail",
       ],
@@ -211,9 +214,9 @@ export const plans = {
         "Tudo do Essential",
         "Pedidos ilimitados",
         "Até 40 membros da equipe",
-        "IA de vendas e recuperação de carrinho",
-        "BI e relatórios em tempo real",
-        "Multiatendimento: WhatsApp e Instagram",
+        "Recuperação de carrinho abandonado",
+        "Relatórios de vendas, produtos e clientes",
+        "Log de atividades e permissões por membro",
         "Suporte prioritário",
       ],
       cta: "Comece agora",
@@ -229,7 +232,7 @@ export const plans = {
       features: [
         "Tudo do Pro",
         "Membros ilimitados",
-        "API dedicada e SLA garantido",
+        "API dedicada e prazo de atendimento acordado",
         "Gerente de conta exclusivo",
         "Implantação assistida e migração",
         "Treinamento para o time",
@@ -239,8 +242,25 @@ export const plans = {
       variant: "brand" as const,
     },
   ],
+  /* Estava hardcoded em app/planos/page.tsx, fora da fonte única — e
+     por isso repetia as duas promessas de taxa que a home já tinha
+     corrigido. Texto aqui, ícones no componente. */
+  garantias: [
+    {
+      title: "Sem fidelidade",
+      text: "Cancele a renovação quando quiser. O acesso continua até o fim do período já pago.",
+    },
+    {
+      title: "Sem comissão nossa",
+      text: "Você paga só a assinatura. A Nowzecom não fica com um centavo das suas vendas.",
+    },
+    {
+      title: "Suporte humano",
+      text: "Atendimento de gente de verdade em todos os planos, sem robô no meio.",
+    },
+  ],
   featuresLabel: "Recursos",
-  note: "Todos os planos incluem loja, checkout, estoque e suporte humano. Cancele quando quiser.",
+  note: "Todos os planos incluem loja, checkout, estoque e suporte humano. Cancele a renovação quando quiser.",
 };
 
 export const faq = {
@@ -250,7 +270,7 @@ export const faq = {
   items: [
     {
       q: "Preciso de gateway de pagamento para começar a vender?",
-      a: "Não. O checkout padrão é o WhatsApp: o cliente monta o carrinho na sua loja, o pedido fica salvo no painel e a conversa abre no seu WhatsApp com os itens prontos. Quando quiser, você pluga Pix pela sua conta Mercado Pago ou um checkout externo (Yampi, Cartpanda) — sem trocar de plataforma.",
+      a: "Não. A finalização padrão é pelo WhatsApp: o cliente monta o carrinho na sua loja, o pedido fica salvo no painel e a conversa abre no seu WhatsApp com os itens prontos. Quando quiser, você pluga Pix pela sua conta Mercado Pago ou um checkout externo (Yampi, Cartpanda) — sem trocar de plataforma.",
     },
     {
       q: "A Nowzecom fica com parte das minhas vendas?",
@@ -266,7 +286,7 @@ export const faq = {
     },
     {
       q: "Como funciona o catálogo de produtos?",
-      a: "No estilo Shopify: produtos com variantes (opções e combinações), estoque por variante, múltiplas imagens, preço promocional, frete e dimensões. Dá para duplicar produtos e importar o catálogo inteiro por CSV.",
+      a: "Produtos com variantes (opções e combinações), estoque por variante, múltiplas imagens, preço promocional, frete e dimensões. Dá para duplicar produtos e importar o catálogo inteiro por CSV.",
     },
     {
       q: "Consigo vender em outros canais além da loja?",
@@ -278,7 +298,7 @@ export const faq = {
     },
     {
       q: "E se eu precisar de ajuda?",
-      a: "Você conta com suporte humano de resposta rápida e com a Central de Ajuda pública, com artigos passo a passo sobre cada parte da plataforma.",
+      a: "Você conta com suporte humano de resposta rápida em todos os planos, por chat e pelo WhatsApp — sem robô no meio e sem fila de atendimento automática.",
     },
   ],
   ctaText:
@@ -294,7 +314,7 @@ export const demo = {
     "30 minutos com um especialista, sem compromisso. Veja como criar a sua loja profissional e vender do jeito que o Brasil já compra: pelo WhatsApp.",
   bullets: [
     "Demonstração guiada da vitrine e do painel",
-    "Checkout ideal para a sua operação: WhatsApp, Pix ou checkout externo",
+    "A forma de receber ideal para a sua operação: WhatsApp, Pix ou checkout externo",
     "Importação do catálogo sem interromper as vendas",
     "Resposta para todas as suas dúvidas",
   ],
@@ -343,7 +363,7 @@ export const sobre = {
     {
       title: "Profissional sem complexidade",
       description:
-        "Profundidade de catálogo e canais de um Shopify, com a simplicidade que uma operação enxuta consegue usar de verdade.",
+        "Profundidade de catálogo e canais de uma plataforma grande, com a simplicidade que uma operação enxuta consegue usar de verdade.",
     },
   ],
 };
