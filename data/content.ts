@@ -544,6 +544,7 @@ export const footer = {
   contactLabel: "Fale com a gente",
   contactEmail: empresa.emailGeral,
   whatsappLabel: empresa.whatsapp.exibicao,
+  whatsappCtaLabel: "Falar no WhatsApp",
   whatsappHref: empresa.whatsapp.href,
   watermark: "NOWZECOM",
 };

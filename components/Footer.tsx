@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowRight, Instagram, Linkedin, Wrench, Youtube } from "lucide-react";
-import { TikTokMark } from "./ChannelMarks";
+import { TikTokMark, WhatsAppMark } from "./ChannelMarks";
 import { brand, footer } from "@/data/content";
 import Reveal from "./Reveal";
 
@@ -88,26 +88,26 @@ export default function Footer() {
             <p className="text-[13px] font-medium uppercase tracking-widest text-white">
               {footer.contactLabel}
             </p>
-            <ul className="mt-4 space-y-3">
-              <li>
-                <a
-                  href={footer.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-white/55 transition-colors hover:text-white"
-                >
-                  WhatsApp {footer.whatsappLabel}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${footer.contactEmail}`}
-                  className="text-sm text-white/55 transition-colors hover:text-white"
-                >
-                  {footer.contactEmail}
-                </a>
-              </li>
-            </ul>
+            {/* botão em vez de link solto: o WhatsApp é o canal
+                principal da marca e precisa parecer clicável.
+                .btn-glass e não .btn-accent porque o card laranja
+                logo acima já é o único momento de acento do rodapé. */}
+            <a
+              href={footer.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-sm btn-glass mt-4 w-full sm:w-auto"
+            >
+              <WhatsAppMark size={16} />
+              {footer.whatsappCtaLabel}
+            </a>
+
+            <a
+              href={`mailto:${footer.contactEmail}`}
+              className="mt-3 block text-sm text-white/55 transition-colors hover:text-white"
+            >
+              {footer.contactEmail}
+            </a>
 
             {footer.social.length > 0 && (
               <div className="mt-5 flex items-center gap-2.5">
