@@ -28,7 +28,11 @@ export default function Footer() {
                   <Wrench size={13} strokeWidth={1.75} />
                   {footer.serviceBadge}
                 </span>
-                <h3 className="heading-tight mt-3 whitespace-nowrap text-xl font-semibold text-ink sm:text-2xl">
+                {/* sem whitespace-nowrap: a frase pede ~380px e no
+                    mobile sobram 279px, então o overflow-hidden do
+                    card cortava o final do título. text-balance
+                    distribui as linhas quando ela quebra. */}
+                <h3 className="heading-tight mt-3 text-balance text-xl font-semibold text-ink sm:text-2xl">
                   {footer.serviceTitle}
                 </h3>
                 <p className="mt-2 max-w-lg text-sm leading-relaxed text-ink/75">
