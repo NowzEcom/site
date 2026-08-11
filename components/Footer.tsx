@@ -83,42 +83,70 @@ export default function Footer() {
             </Reveal>
           ))}
 
-          {/* quarta coluna: redes sociais, só ícones */}
+          {/* quarta coluna: contato direto e redes sociais */}
           <Reveal delay={footer.columns.length * 0.08}>
             <p className="text-[13px] font-medium uppercase tracking-widest text-white">
-              Redes sociais
+              {footer.contactLabel}
             </p>
-            <div className="mt-4 flex items-center gap-2.5">
-              {footer.social.map(({ name, href }) => {
-                const Icon = socialIcons[name];
-                return (
-                  <a
-                    key={name}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={name}
-                    className="flex h-9 w-9 items-center justify-center rounded-control border border-white/12 text-white/70 transition-colors hover:border-accent hover:bg-accent hover:text-ink"
-                  >
-                    <Icon size={16} strokeWidth={1.75} />
-                  </a>
-                );
-              })}
-            </div>
+            <ul className="mt-4 space-y-3">
+              <li>
+                <a
+                  href={footer.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-white/55 transition-colors hover:text-white"
+                >
+                  WhatsApp {footer.whatsappLabel}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${footer.contactEmail}`}
+                  className="text-sm text-white/55 transition-colors hover:text-white"
+                >
+                  {footer.contactEmail}
+                </a>
+              </li>
+            </ul>
+
+            {footer.social.length > 0 && (
+              <div className="mt-5 flex items-center gap-2.5">
+                {footer.social.map(({ name, href }) => {
+                  const Icon = socialIcons[name];
+                  return (
+                    <a
+                      key={name}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={name}
+                      className="flex h-9 w-9 items-center justify-center rounded-control border border-white/12 text-white/70 transition-colors hover:border-accent hover:bg-accent hover:text-ink"
+                    >
+                      <Icon size={16} strokeWidth={1.75} />
+                    </a>
+                  );
+                })}
+              </div>
+            )}
           </Reveal>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 py-5 sm:flex-row">
+        {/* faixa legal: razão social, CNPJ e endereço são exigidos
+            pelo Decreto 7.962/2013 em local de destaque */}
+        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 py-5 sm:flex-row sm:items-center sm:justify-between">
           <Image
             src="/brand/nowzecom-lockup-light.svg"
             alt={brand.name}
             width={664}
             height={160}
             unoptimized
-            className="h-7 w-auto"
+            className="h-7 w-auto shrink-0"
           />
 
-          <p className="text-xs text-white/45">{footer.companyInfo}</p>
+          <div className="text-xs leading-relaxed text-white/45 sm:text-right">
+            <p>{footer.companyInfo}</p>
+            <p className="mt-1">{footer.companyAddress}</p>
+          </div>
         </div>
       </div>
 
