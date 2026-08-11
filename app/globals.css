@@ -58,6 +58,18 @@
 
 html {
   scroll-behavior: smooth;
+  /* o body já recorta, mas sem isto no html o scrollWidth continua
+     maior que a viewport — o Reveal entra com x: ±64px e, antes de
+     revelar, os cards ficam parados fora da borda. Alguns navegadores
+     (iOS Safari) deixam arrastar de lado nessa situação. */
+  overflow-x: hidden;
+}
+
+/* Âncoras: a barra flutuante ocupa os ~76px do topo e cobria 20px do
+   conteúdo em cada salto de #recursos, #nichos e #faq. */
+:target,
+section[id] {
+  scroll-margin-top: 88px;
 }
 
 ::selection {

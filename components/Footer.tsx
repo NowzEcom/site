@@ -84,7 +84,13 @@ export default function Footer() {
           ))}
 
           {/* quarta coluna: contato direto e redes sociais */}
-          <Reveal delay={footer.columns.length * 0.08}>
+          {/* ocupa as duas colunas no mobile: em meia coluna (148px) o
+              rótulo do botão quebrava em duas linhas e vazava da caixa,
+              porque .btn-sm tem altura fixa de 40px */}
+          <Reveal
+            delay={footer.columns.length * 0.08}
+            className="col-span-2 sm:col-span-1"
+          >
             <p className="text-[13px] font-medium uppercase tracking-widest text-white">
               {footer.contactLabel}
             </p>
@@ -96,7 +102,7 @@ export default function Footer() {
               href={footer.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-sm btn-glass mt-4 w-full sm:w-auto"
+              className="btn btn-sm btn-glass mt-4 w-fit whitespace-nowrap"
             >
               <WhatsAppMark size={16} />
               {footer.whatsappCtaLabel}

@@ -73,7 +73,9 @@ export default function Header() {
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             aria-expanded={open}
             onClick={() => setOpen(!open)}
-            className="text-white"
+            /* o ícone tem 22px, mas a área de toque precisa ter 44:
+               o -mr-2 devolve o espaço extra para não deslocar a barra */
+            className="-mr-2 flex h-11 w-11 items-center justify-center text-white"
           >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
