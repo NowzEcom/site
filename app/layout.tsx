@@ -3,7 +3,7 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import { brand } from "@/data/content";
 import { empresa } from "@/data/empresa";
-import Analytics from "@/components/Analytics";
+import Consent from "@/components/Consent";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -59,12 +59,16 @@ function dadosEstruturados() {
     url: empresa.site,
     logo: `${empresa.site}/brand/nowzecom-icon.svg`,
     description: descricao,
+    /* Sem streetAddress, CEP nem bairro: o endereço é residencial e
+       nos dados estruturados o Google pode exibi-lo no perfil da
+       empresa. Cidade e UF bastam para o SEO local e não expõem a
+       casa de ninguém. O endereço completo segue nos documentos
+       legais, onde identifica a parte contratante — e já é público
+       na consulta de CNPJ da Receita Federal. */
     address: {
       "@type": "PostalAddress",
-      streetAddress: empresa.endereco.logradouro,
-      addressLocality: `${empresa.endereco.bairro}, ${empresa.endereco.cidade}`,
+      addressLocality: empresa.endereco.cidade,
       addressRegion: empresa.endereco.uf,
-      postalCode: empresa.endereco.cep,
       addressCountry: "BR",
     },
     contactPoint: {
@@ -95,7 +99,8 @@ export default function RootLayout({
         />
       </head>
       <body className="dot-grid antialiased">
-        <Analytics />
+        {/* injeta GTM e Pixel só depois do aceite */}
+        <Consent />
         {children}
         {/* véu embaçado fixo na base da viewport */}
         <div aria-hidden className="bottom-blur" />

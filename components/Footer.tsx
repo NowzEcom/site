@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, Instagram, Linkedin, Wrench, Youtube } from "lucide-react";
 import { TikTokMark, WhatsAppMark } from "./ChannelMarks";
+import ConsentLink from "./ConsentLink";
 import { brand, footer } from "@/data/content";
 import Reveal from "./Reveal";
 
@@ -24,7 +25,7 @@ export default function Footer() {
           <div className="card-accent relative overflow-hidden">
             <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[1.5fr_1fr]">
               <div className="px-6 py-6 sm:px-8 sm:py-7">
-                <span className="inline-flex items-center gap-2 rounded-control bg-ink/12 px-3 py-1 text-[11px] font-medium uppercase tracking-widest text-ink">
+                <span className="inline-flex items-center gap-2 rounded-control bg-ink/12 px-3 py-1 text-[12px] font-medium uppercase tracking-widest text-ink">
                   <Wrench size={13} strokeWidth={1.75} />
                   {footer.serviceBadge}
                 </span>
@@ -83,6 +84,12 @@ export default function Footer() {
                     </a>
                   </li>
                 ))}
+                {/* revogar consentimento mora junto dos documentos legais */}
+                {col.title === "Legal" && (
+                  <li>
+                    <ConsentLink />
+                  </li>
+                )}
               </ul>
             </Reveal>
           ))}

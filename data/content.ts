@@ -394,19 +394,26 @@ export const legal = {
         ],
       },
       {
-        heading: "3. Como usamos os seus dados",
+        heading: "3. Cookies e consentimento",
+        paragraphs: [
+          "Os cookies estritamente necessários ao funcionamento do site são sempre utilizados. Já os cookies de medição — Google Analytics, via Google Tag Manager, e Meta Pixel — só são carregados após o seu aceite: enquanto você não decide, nenhum script dessas ferramentas é executado e nenhuma informação é enviada ao Google ou à Meta.",
+          "Você pode recusar sem qualquer prejuízo à navegação, e pode mudar de ideia quando quiser pelo link \"Preferências de cookies\", no rodapé de todas as páginas. Esses cookies nos ajudam a entender como as pessoas chegam ao site e quais conteúdos são úteis; ao aceitá-los, dados de navegação podem ser tratados também pelo Google e pela Meta, conforme as políticas de privacidade de cada um.",
+        ],
+      },
+      {
+        heading: "4. Como usamos os seus dados",
         paragraphs: [
           "Utilizamos os dados para: responder às suas solicitações de contato e demonstração; enviar comunicações sobre produtos e novidades (com o seu consentimento); melhorar a experiência de navegação no site; e cumprir obrigações legais.",
         ],
       },
       {
-        heading: "4. Compartilhamento",
+        heading: "5. Compartilhamento",
         paragraphs: [
           "Não vendemos os seus dados pessoais. Compartilhamos dados apenas com fornecedores essenciais à operação do serviço (como provedores de hospedagem, e-mail transacional e ferramentas de análise), sempre sob contrato e com garantias de proteção equivalentes a esta política. Importante: a Nowzecom não processa nem armazena dados de cartão de pagamento — pagamentos das lojas são realizados diretamente nos provedores escolhidos por cada lojista (como Mercado Pago, Yampi ou Cartpanda), sob as políticas de privacidade deles.",
         ],
       },
       {
-        heading: "5. Seus direitos",
+        heading: "6. Seus direitos",
         paragraphs: [
           `Nos termos da LGPD, você pode solicitar a qualquer momento: confirmação da existência de tratamento; acesso, correção ou exclusão dos seus dados; portabilidade; e revogação de consentimento. Para exercer esses direitos, entre em contato pelo e-mail ${empresa.emailPrivacidade}.`,
         ],
@@ -414,20 +421,20 @@ export const legal = {
       {
         /* LGPD art. 41 §1º: a identidade e o contato do encarregado
            precisam estar publicamente disponíveis. */
-        heading: "6. Encarregado pelo tratamento de dados",
+        heading: "7. Encarregado pelo tratamento de dados",
         paragraphs: [
           `Em atendimento ao art. 41 da LGPD, o encarregado pelo tratamento de dados pessoais (DPO) é ${empresa.encarregado.nome}, que pode ser contatado pelo e-mail ${empresa.encarregado.email} ou pelo endereço ${empresa.enderecoLinha}.`,
         ],
       },
       {
-        heading: "7. Segurança, retenção e local de tratamento",
+        heading: "8. Segurança, retenção e local de tratamento",
         paragraphs: [
           "Adotamos medidas técnicas e organizacionais para proteger os seus dados contra acesso não autorizado, perda ou alteração. Os dados são mantidos apenas pelo tempo necessário às finalidades desta política ou conforme exigido por lei.",
           `Os dados tratados por este site são armazenados em ${empresa.hospedagem}. Não realizamos transferência internacional dos dados coletados aqui.`,
         ],
       },
       {
-        heading: "8. Alterações desta política",
+        heading: "9. Alterações desta política",
         paragraphs: [
           "Podemos atualizar esta política periodicamente. A versão vigente estará sempre disponível nesta página, com a data da última atualização indicada no topo.",
         ],

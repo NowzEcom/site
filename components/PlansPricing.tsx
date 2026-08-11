@@ -72,7 +72,7 @@ export default function PlansPricing() {
                 }`}
               >
                 {isPopular && plan.tag && (
-                  <span className="badge-accent absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[6px] px-3 py-1 text-[11px] font-medium uppercase tracking-widest">
+                  <span className="badge-accent absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[6px] px-3 py-1 text-[12px] font-medium uppercase tracking-widest">
                     {plan.tag}
                   </span>
                 )}
@@ -180,7 +180,7 @@ export default function PlansPricing() {
 
                 {/* features */}
                 <p
-                  className={`mt-8 text-[11px] font-medium uppercase tracking-widest ${
+                  className={`mt-8 text-[12px] font-medium uppercase tracking-widest ${
                     isBrand ? "text-white/50" : "text-faint"
                   }`}
                 >

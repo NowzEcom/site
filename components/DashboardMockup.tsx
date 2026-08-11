@@ -26,7 +26,15 @@ const sideItems = [
    borda 1px. Sem sombra, sem perspectiva. */
 export default function DashboardMockup() {
   return (
+    /* Ilustração, não interface: os KPIs e valores aqui são fictícios.
+       role="img" + aria-label descrevem o conjunto e impedem que um
+       leitor de tela anuncie número inventado como se fosse dado real.
+       É também por isso que os rótulos internos continuam em 10px —
+       eles compõem a densidade visual de um painel, não são texto
+       para ler. */
     <motion.div
+      role="img"
+      aria-label="Prévia do painel da Nowzecom, com indicadores de vendas, pedidos recentes e gráfico de faturamento."
       className="fade-bottom relative mx-auto w-full max-w-5xl overflow-hidden rounded-card border border-border bg-surface"
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
