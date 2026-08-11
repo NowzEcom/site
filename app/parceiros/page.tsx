@@ -7,6 +7,7 @@ import Badge from "@/components/Badge";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/parceiros" },
   title: `Seja parceiro — ${brand.name}`,
   description:
     "Agências, consultores e desenvolvedores que criam lojas Nowzecom ganham comissão recorrente.",

@@ -1,3 +1,5 @@
+import { empresa, copyright } from "./empresa";
+
 export const brand = {
   name: "Nowzecom",
   tagline: "Crie sua loja e venda do jeito que o Brasil compra",
@@ -11,7 +13,8 @@ export const nav = {
     { label: "Planos", href: "/planos" },
   ],
   loginLabel: "Entrar",
-  loginHref: "/planos",
+  /* quem já é lojista vai para o painel, não para a página de preços */
+  loginHref: empresa.painel,
   ctaLabel: "Ver planos",
   ctaHref: "/planos",
 };
@@ -180,6 +183,7 @@ export const plans = {
         "Suporte por chat",
       ],
       cta: "Comece agora",
+      ctaHref: empresa.painel,
       variant: "default" as const,
     },
     {
@@ -196,6 +200,7 @@ export const plans = {
         "Suporte por chat e e-mail",
       ],
       cta: "Comece agora",
+      ctaHref: empresa.painel,
       variant: "default" as const,
     },
     {
@@ -212,6 +217,7 @@ export const plans = {
         "Suporte prioritário",
       ],
       cta: "Comece agora",
+      ctaHref: empresa.painel,
       variant: "popular" as const,
       tag: "Mais popular",
     },
@@ -229,6 +235,7 @@ export const plans = {
         "Treinamento para o time",
       ],
       cta: "Falar com vendas",
+      ctaHref: "/demo",
       variant: "brand" as const,
     },
   ],
@@ -376,7 +383,8 @@ export const legal = {
       {
         heading: "1. Quem somos",
         paragraphs: [
-          "A Nowzecom (\"nós\") opera a plataforma de criação de lojas virtuais disponível em nowzecom.com, com painel do lojista em admin.nowzecom.com e vitrines públicas dos lojistas. Esta política explica como coletamos, usamos e protegemos os seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).",
+          `A Nowzecom é a plataforma de criação de lojas virtuais operada por ${empresa.razaoSocial}, inscrita no CNPJ sob o nº ${empresa.cnpj}, com sede em ${empresa.enderecoLinha} ("nós"). A plataforma está disponível em ${empresa.siteExibicao}, com painel do lojista em ${empresa.painelExibicao} e vitrines públicas dos lojistas.`,
+          "Esta política explica como coletamos, usamos e protegemos os seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD). Para os fins da LGPD, atuamos como controladora dos dados coletados neste site.",
         ],
       },
       {
@@ -400,17 +408,26 @@ export const legal = {
       {
         heading: "5. Seus direitos",
         paragraphs: [
-          "Nos termos da LGPD, você pode solicitar a qualquer momento: confirmação da existência de tratamento; acesso, correção ou exclusão dos seus dados; portabilidade; e revogação de consentimento. Para exercer esses direitos, entre em contato pelo e-mail privacidade@nowzecom.com.",
+          `Nos termos da LGPD, você pode solicitar a qualquer momento: confirmação da existência de tratamento; acesso, correção ou exclusão dos seus dados; portabilidade; e revogação de consentimento. Para exercer esses direitos, entre em contato pelo e-mail ${empresa.emailPrivacidade}.`,
         ],
       },
       {
-        heading: "6. Segurança e retenção",
+        /* LGPD art. 41 §1º: a identidade e o contato do encarregado
+           precisam estar publicamente disponíveis. */
+        heading: "6. Encarregado pelo tratamento de dados",
+        paragraphs: [
+          `Em atendimento ao art. 41 da LGPD, o encarregado pelo tratamento de dados pessoais (DPO) é ${empresa.encarregado.nome}, que pode ser contatado pelo e-mail ${empresa.encarregado.email} ou pelo endereço ${empresa.enderecoLinha}.`,
+        ],
+      },
+      {
+        heading: "7. Segurança, retenção e local de tratamento",
         paragraphs: [
           "Adotamos medidas técnicas e organizacionais para proteger os seus dados contra acesso não autorizado, perda ou alteração. Os dados são mantidos apenas pelo tempo necessário às finalidades desta política ou conforme exigido por lei.",
+          `Os dados tratados por este site são armazenados em ${empresa.hospedagem}. Não realizamos transferência internacional dos dados coletados aqui.`,
         ],
       },
       {
-        heading: "7. Alterações desta política",
+        heading: "8. Alterações desta política",
         paragraphs: [
           "Podemos atualizar esta política periodicamente. A versão vigente estará sempre disponível nesta página, com a data da última atualização indicada no topo.",
         ],
@@ -424,6 +441,7 @@ export const legal = {
       {
         heading: "1. Aceitação dos termos",
         paragraphs: [
+          `A plataforma Nowzecom é operada por ${empresa.razaoSocial}, CNPJ ${empresa.cnpj}, com sede em ${empresa.enderecoLinha}.`,
           "Ao acessar o site da Nowzecom ou contratar qualquer um dos nossos planos, você concorda com estes Termos de Uso. Se não concordar com alguma condição, não utilize os nossos serviços.",
         ],
       },
@@ -454,13 +472,24 @@ export const legal = {
       {
         heading: "6. Limitação de responsabilidade",
         paragraphs: [
-          "Trabalhamos com meta de 99,9% de disponibilidade, mas o serviço é fornecido \"como está\". Não nos responsabilizamos por danos indiretos decorrentes de indisponibilidade, uso indevido da plataforma ou fatores fora do nosso controle razoável.",
+          /* O texto anterior prometia "meta de 99,9% de disponibilidade".
+             Sem monitoramento que meça e comprove esse número, a frase
+             é um compromisso que não se sustenta — foi trocada por um
+             compromisso de esforço. Havendo SLA medido e publicado, o
+             número pode voltar. */
+          "Empenhamo-nos em manter a plataforma disponível e estável de forma contínua, mas o serviço é fornecido \"como está\". Não nos responsabilizamos por danos indiretos decorrentes de indisponibilidade, uso indevido da plataforma ou fatores fora do nosso controle razoável.",
         ],
       },
       {
-        heading: "7. Alterações e contato",
+        heading: "7. Lei aplicável e foro",
         paragraphs: [
-          "Podemos atualizar estes termos periodicamente, com aviso prévio em caso de mudanças relevantes. Dúvidas podem ser enviadas para contato@nowzecom.com.",
+          `Estes Termos são regidos pela legislação brasileira. Fica eleito o foro da comarca de ${empresa.foro} para dirimir quaisquer questões deles decorrentes, com renúncia a qualquer outro, por mais privilegiado que seja — ressalvado o direito do consumidor de acionar o foro do seu domicílio, nos termos do Código de Defesa do Consumidor.`,
+        ],
+      },
+      {
+        heading: "8. Alterações e contato",
+        paragraphs: [
+          `Podemos atualizar estes termos periodicamente, com aviso prévio em caso de mudanças relevantes. Dúvidas podem ser enviadas para ${empresa.emailGeral} ou pelo WhatsApp ${empresa.whatsapp.exibicao}.`,
         ],
       },
     ],
@@ -494,14 +523,9 @@ export const footer = {
       ],
     },
   ],
-  /* Redes sociais: só ícones no rodapé.
-     TODO: trocar pelos perfis reais antes de publicar. */
-  social: [
-    { name: "Instagram", href: "https://instagram.com/nowzecom" },
-    { name: "LinkedIn", href: "https://linkedin.com/company/nowzecom" },
-    { name: "YouTube", href: "https://youtube.com/@nowzecom" },
-    { name: "TikTok", href: "https://tiktok.com/@nowzecom" },
-  ],
+  /* Redes sociais: só ícones no rodapé. Handles e a flag que
+     liga/desliga a exibição vivem em data/empresa.ts. */
+  social: empresa.social.ativo ? empresa.social.perfis : [],
 
   /* Card de largura total acima do rodapé: serviço de montagem da loja. */
   serviceBadge: "Montagem assistida",
@@ -510,6 +534,14 @@ export const footer = {
     "Nossa equipe cadastra os seus produtos, configura o tema com a sua marca e conecta o checkout do seu jeito. Você aprova e já começa a receber pedidos.",
   serviceCtaLabel: "Quero ajuda para montar",
   serviceCtaHref: "/demo",
-  companyInfo: "© 2026 Nowzecom Ltda. Todos os direitos reservados.",
+  /* Decreto 7.962/2013, art. 2º: nome empresarial, CNPJ e endereço
+     físico em local de destaque. Por isso ficam no rodapé de todas
+     as páginas, e não só nos documentos legais. */
+  companyInfo: copyright,
+  companyAddress: empresa.enderecoLinha,
+  contactLabel: "Fale com a gente",
+  contactEmail: empresa.emailGeral,
+  whatsappLabel: empresa.whatsapp.exibicao,
+  whatsappHref: empresa.whatsapp.href,
   watermark: "NOWZECOM",
 };
