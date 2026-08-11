@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Geist, Inter } from "next/font/google";
 import {
   ArrowRight,
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
   title: "Amostra de paleta — Nowzecom",
   robots: { index: false, follow: false },
 };
+
 
 /* =========================================================
    PÁGINA DE AMOSTRA — isolada de propósito.
@@ -124,6 +126,12 @@ const contrasts = [
 ];
 
 export default function Amostra() {
+  /* Página de trabalho interno: continua acessível em desenvolvimento,
+     mas responde 404 em produção. Só `noindex` não bastava — a rota
+     seguia pública para quem soubesse o endereço. Para publicá-la de
+     novo, basta remover estas duas linhas. */
+  if (process.env.NODE_ENV === "production") notFound();
+
   return (
     <div
       className={`${geist.className} relative z-10 min-h-screen`}

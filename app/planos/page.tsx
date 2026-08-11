@@ -9,6 +9,7 @@ import Reveal from "@/components/Reveal";
 import PlansPricing from "@/components/PlansPricing";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/planos" },
   title: `Planos — ${brand.name}`,
   description:
     "Um plano para cada fase da sua operação. Escolha o ciclo de cobrança e comece hoje.",

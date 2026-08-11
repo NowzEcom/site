@@ -8,6 +8,7 @@ import Badge from "@/components/Badge";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/sobre" },
   title: `Sobre nós — ${brand.name}`,
   description:
     "Por que a Nowzecom existe: loja profissional para quem já vende pelo WhatsApp.",

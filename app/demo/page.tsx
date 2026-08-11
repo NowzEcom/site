@@ -8,6 +8,7 @@ import Reveal from "@/components/Reveal";
 import DemoForm from "@/components/DemoForm";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/demo" },
   title: `Agendar demo — ${brand.name}`,
   description:
     "Agende 30 minutos com um especialista e veja a Nowzecom funcionando na prática.",
