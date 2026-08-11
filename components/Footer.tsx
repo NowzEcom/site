@@ -145,7 +145,6 @@ export default function Footer() {
 
           <div className="text-xs leading-relaxed text-white/45 sm:text-right">
             <p>{footer.companyInfo}</p>
-            <p className="mt-1">{footer.companyAddress}</p>
           </div>
         </div>
       </div>

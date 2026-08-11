@@ -535,10 +535,12 @@ export const footer = {
   serviceCtaLabel: "Quero ajuda para montar",
   serviceCtaHref: "/demo",
   /* Decreto 7.962/2013, art. 2º: nome empresarial, CNPJ e endereço
-     físico em local de destaque. Por isso ficam no rodapé de todas
-     as páginas, e não só nos documentos legais. */
+     físico em local de destaque. Razão social e CNPJ ficam aqui, no
+     rodapé de todas as páginas.
+     O endereço foi retirado do rodapé a pedido do cliente — segue
+     disponível na seção 1 dos Termos e na Política de Privacidade,
+     inclusive no contato do encarregado. */
   companyInfo: copyright,
-  companyAddress: empresa.enderecoLinha,
   contactLabel: "Fale com a gente",
   contactEmail: empresa.emailGeral,
   whatsappLabel: empresa.whatsapp.exibicao,
