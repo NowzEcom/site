@@ -183,6 +183,7 @@ export const plans = {
         "Suporte por chat",
       ],
       cta: "Comece agora",
+      ctaHref: empresa.painel,
       variant: "default" as const,
     },
     {
@@ -199,6 +200,7 @@ export const plans = {
         "Suporte por chat e e-mail",
       ],
       cta: "Comece agora",
+      ctaHref: empresa.painel,
       variant: "default" as const,
     },
     {
@@ -215,6 +217,7 @@ export const plans = {
         "Suporte prioritário",
       ],
       cta: "Comece agora",
+      ctaHref: empresa.painel,
       variant: "popular" as const,
       tag: "Mais popular",
     },
@@ -232,6 +235,7 @@ export const plans = {
         "Treinamento para o time",
       ],
       cta: "Falar com vendas",
+      ctaHref: "/demo",
       variant: "brand" as const,
     },
   ],

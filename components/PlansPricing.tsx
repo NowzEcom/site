@@ -165,7 +165,7 @@ export default function PlansPricing() {
 
                 {/* CTA */}
                 <a
-                  href="#"
+                  href={plan.ctaHref}
                   className={`btn btn-md mt-6 w-full ${
                     isBrand
                       ? "btn-white"
