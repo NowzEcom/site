@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/sobre" },
   title: `Sobre nós — ${brand.name}`,
   description:
-    "Por que a Nowzecom existe: loja profissional para quem já vende pelo WhatsApp.",
+    "Por que a Nowzecom existe: a base para operar um e-commerce profissional sem carregar complexidade herdada.",
 };
 
 const sparkles = [
