@@ -356,7 +356,7 @@ export const plans = {
   titleLine1: "Um plano para cada",
   titleLine2: "fase da sua operação.",
   subtitle:
-    "Tudo que você precisa para vender com escala e estrutura. Sem fidelidade e sem comissão sobre as suas vendas.",
+    "Os planos acompanham a maturidade da operação: volume de pedidos, pessoas no painel e recursos de gestão. Sem fidelidade e sem comissão sobre as suas vendas.",
   /* `meses` é quantos meses entram em cada cobrança. Sem isso o card
      calculava sempre 12 meses e anunciava "à vista /ano" também no
      semestral, onde a cobrança é de 6. */
@@ -507,12 +507,12 @@ export const demo = {
   titleLine1: "Veja a Nowzecom",
   titleLine2: "funcionando na prática.",
   subtitle:
-    "30 minutos com um especialista, sem compromisso. Veja como criar a sua loja profissional e vender do jeito que o Brasil já compra: pelo WhatsApp.",
+    "30 minutos com um especialista, sem compromisso. Veja a plataforma funcionando com a sua operação em mente: catálogo, pedidos, clientes e canais.",
   bullets: [
     "Demonstração guiada da vitrine e do painel",
-    "A forma de receber ideal para a sua operação: WhatsApp, Pix ou checkout externo",
-    "Importação do catálogo sem interromper as vendas",
-    "Resposta para todas as suas dúvidas",
+    "Como o seu catálogo entra na plataforma, com variações e importação",
+    "Quais canais e formas de recebimento fazem sentido para a sua operação",
+    "Resposta para as dúvidas específicas do seu caso",
   ],
   form: {
     name: "Nome completo",
@@ -533,33 +533,37 @@ export const demo = {
   },
 };
 
+/* /sobre — alinhado ao posicionamento da home.
+   A versão anterior ("nascemos para simplificar a vida de quem vende
+   online... pelo WhatsApp") contava a tese antiga: a página ficava
+   contradizendo a home que a linka. */
 export const sobre = {
   badge: "Sobre nós",
-  titleLine1: "Nascemos para simplificar",
-  titleLine2: "a vida de quem vende online.",
+  titleLine1: "Estrutura de e-commerce",
+  titleLine2: "sem complexidade herdada.",
   subtitle:
-    "A Nowzecom existe para que o lojista brasileiro tenha uma loja profissional sem abandonar o jeito que ele já vende: pelo WhatsApp.",
+    "A Nowzecom existe para dar a empresas brasileiras a base necessária para operar um e-commerce profissional sem carregar a complexidade de plataformas desenhadas para estruturas muito maiores.",
   paragraphs: [
-    "O pequeno e médio comerciante brasileiro já vende todos os dias pelo WhatsApp e pelo Instagram — mas as plataformas de e-commerce tradicionais forçam um caminho que não é o dele: gateway de pagamento obrigatório, taxas sobre cada venda e uma loja que não conversa com o balcão real do negócio. A Nowzecom nasceu para inverter essa lógica.",
-    "Aqui, cada lojista cria a sua loja com tema personalizável e domínio próprio, gerencia catálogo, pedidos, clientes e equipe em um painel completo — e escolhe como vender: finalizando no WhatsApp, com Pix pela própria conta Mercado Pago ou plugando um checkout externo. O dinheiro das vendas vai direto para o lojista; a plataforma nunca fica no meio.",
+    "Conforme uma operação de comércio cresce, catálogo, pedidos, clientes e canais se espalham entre ferramentas, planilhas e processos manuais. As plataformas que resolvem esse problema costumam cobrar um preço próprio: configuração extensa, vocabulário técnico e recursos pensados para uma estrutura que não é a da empresa que está usando.",
+    "A Nowzecom foi construída para ficar entre os dois extremos. Reúne vitrine, catálogo, pedidos, clientes e canais sobre a mesma base, com a profundidade que uma operação real exige, e mantém a plataforma administrável por quem toca o negócio todo dia. A marca, o domínio, a base de clientes e os provedores de recebimento continuam sendo da empresa.",
   ],
   quote:
-    "Crie sua loja profissional e venda do jeito que o Brasil já compra: pelo WhatsApp — e, quando quiser escalar, plugue Pix e checkouts externos sem trocar de plataforma.",
+    "Mais estrutura do que ferramentas básicas entregam. Menos complexidade do que plataformas desenhadas para operações muito maiores.",
   values: [
     {
-      title: "O fluxo real do lojista",
+      title: "Estrutura antes de atalho",
       description:
-        "A plataforma se encaixa no jeito que o Brasil já compra e vende — não força o lojista a mudar de fluxo para caber na ferramenta.",
+        "Catálogo, pedidos, clientes e canais sobre a mesma base, para a operação deixar de depender de processo improvisado.",
     },
     {
-      title: "Seu dinheiro, seus provedores",
+      title: "Clareza como requisito",
       description:
-        "Nunca intermediamos o pagamento das suas vendas nem tocamos em dados de cartão. Você conecta os seus próprios provedores.",
+        "Uma plataforma que a equipe da empresa consegue entender e administrar sem depender de um especialista dedicado.",
     },
     {
-      title: "Profissional sem complexidade",
+      title: "A operação é da empresa",
       description:
-        "Profundidade de catálogo e canais de uma plataforma grande, com a simplicidade que uma operação enxuta consegue usar de verdade.",
+        "Marca, domínio, base de clientes e provedores de recebimento continuam com o lojista. A plataforma não fica no meio.",
     },
   ],
 };
