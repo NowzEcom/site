@@ -10,7 +10,7 @@ import {
   ShoppingBag,
   TrendingUp,
 } from "lucide-react";
-import { brand } from "@/data/content";
+import { brand, visibilidade } from "@/data/content";
 
 const bars = [42, 58, 45, 70, 62, 84, 76, 95, 88, 100, 92, 110];
 
@@ -97,8 +97,11 @@ export default function DashboardMockup() {
                 <BarChart3 size={14} strokeWidth={1.75} />
                 Vendas — últimos 12 dias
               </p>
+              {/* era "Tempo real" — uma promessa técnica em cima de
+                  números inventados. Agora a etiqueta diz o que a
+                  ilustração é. */}
               <span className="rounded-control border border-border px-2 py-0.5 text-[10px] text-text-muted">
-                Tempo real
+                {visibilidade.demoLabel}
               </span>
             </div>
             <div className="flex h-28 items-end gap-1.5 sm:gap-2">

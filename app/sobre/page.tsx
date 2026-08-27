@@ -3,7 +3,6 @@ import { ArrowRight, Quote } from "lucide-react";
 import { brand, sobre } from "@/data/content";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Stats from "@/components/Stats";
 import Badge from "@/components/Badge";
 import Reveal from "@/components/Reveal";
 
@@ -104,8 +103,9 @@ export default function SobrePage() {
         </div>
       </section>
 
-      {/* faixa de números com os cursores, como a home */}
-      <Stats />
+      {/* A faixa de números saiu: os quatro indicadores (lojas
+          criadas, pedidos por dia, volume vendido, uptime) não têm
+          medição por trás. Volta quando houver número real medido. */}
 
       {/* valores */}
       <section className="relative pb-28">

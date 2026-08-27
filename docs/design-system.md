@@ -87,6 +87,7 @@ Uma família só — **Geist**, carregada por `next/font/google` em `--font-geis
 | H1 do hero | 32 → 46px | 800 | −0.035em |
 | `.section-title` | 28 → 36px | 600 | −0.025em, line-height 1.1 |
 | `.section-sub` | 17px | 400 | muted, line-height 1.65 |
+| `.section-title--invert` | igual | igual | Mesmo título sobre bloco escuro — só troca a cor para branco |
 | `body` | 16px | 400 | 0 |
 | Secundário | 14px | 400 | muted |
 | `.badge` | 12px | 500 | +0.06em, uppercase |

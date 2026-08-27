@@ -2,14 +2,14 @@ import { empresa, copyright } from "./empresa";
 
 export const brand = {
   name: "Nowzecom",
-  tagline: "Crie sua loja e venda do jeito que o Brasil compra",
+  tagline: "Plataforma de e-commerce para operações que querem crescer",
 };
 
 export const nav = {
   links: [
-    { label: "Início", href: "/#hero" },
-    { label: "Recursos", href: "/#recursos" },
-    { label: "Nichos", href: "/#nichos" },
+    { label: "Plataforma", href: "/#plataforma" },
+    { label: "Operação", href: "/#operacao" },
+    { label: "Para quem é", href: "/#para-quem" },
     { label: "Planos", href: "/planos" },
   ],
   loginLabel: "Entrar",
@@ -20,142 +20,335 @@ export const nav = {
 };
 
 export const hero = {
-  badge: "A NOWZECOM NÃO COBRA COMISSÃO SOBRE AS SUAS VENDAS",
-  titleLine1: "Crie sua loja e venda do jeito",
-  titleLine2: "que o Brasil já compra.",
+  badge: "PLATAFORMA DE E-COMMERCE",
+  titleLine1: "Seu e-commerce cresceu.",
+  titleLine2: "A plataforma precisa acompanhar.",
   subtitle:
-    "Pelo WhatsApp, com Pix ou checkout externo — você escolhe. O dinheiro das vendas vai para os seus provedores, nunca para a gente.",
-  paragraph:
-    "Vitrine com a sua marca e domínio próprio, catálogo completo, pedidos e clientes em um painel só. A Nowzecom nunca fica no meio do seu dinheiro.",
+    "Centralize catálogo, pedidos, clientes e canais em uma plataforma de e-commerce preparada para acompanhar sua operação sem adicionar complexidade desnecessária.",
+  microcopy: "Da vitrine à operação, tudo conectado.",
   ctaPrimary: "Criar minha loja",
-  ctaSecondary: "Agendar demo",
+  ctaSecondary: "Agendar demonstração",
 };
 
-export const featuresIntro = {
-  badge: "Como você vende?",
-  titleLine1: "Mais que uma loja online.",
-  titleLine2: "É o seu balcão digital completo.",
-  paragraph:
-    "Vitrine, catálogo, pedidos, clientes e canais de venda — tudo em um painel só, funcionando do jeito que a sua operação já funciona.",
-};
+/* =========================================================
+   HOME — arquitetura de conteúdo.
 
-export const features = [
-  {
-    icon: "shopping-cart",
-    eyebrow: "WHATSAPP EM 1º LUGAR",
-    title: "Venda pelo WhatsApp",
-    description:
-      "O cliente monta o carrinho na sua loja e finaliza na conversa: o pedido é salvo no painel e uma mensagem pronta abre no seu WhatsApp.",
-  },
-  {
-    icon: "plug",
-    eyebrow: "CHECKOUT PLUGÁVEL",
-    title: "Você escolhe como recebe",
-    description:
-      "WhatsApp, Pix pela sua conta Mercado Pago ou checkout externo (Yampi, Cartpanda). Nunca tocamos no dinheiro das suas vendas.",
-  },
-  {
-    icon: "boxes",
-    eyebrow: "CATÁLOGO COMPLETO",
-    title: "Catálogo profissional completo",
-    description:
-      "Variantes com opções e combinações, estoque por variante, múltiplas imagens, preço promocional e importação por CSV.",
-  },
-  {
-    icon: "sparkles",
-    eyebrow: "INTEGRAÇÕES",
-    title: "Integrações e API",
-    description:
-      "API REST e webhooks para plugar ERP, logística e o que a sua operação já usa. Cada evento da loja vira um gatilho.",
-  },
-  {
-    icon: "megaphone",
-    eyebrow: "RECUPERAÇÃO",
-    title: "Carrinho abandonado de volta",
-    description:
-      "Recuperação por link, cupons de desconto e avaliações de produto para transformar visita em pedido.",
-  },
-  {
-    icon: "bar-chart",
-    eyebrow: "CANAIS E DADOS",
-    title: "Google, Meta, TikTok e métricas",
-    description:
-      "Publique produtos por canal (Google Shopping, Meta, Pinterest, TikTok) e acompanhe tudo com relatórios e GA4 completo.",
-  },
-] as const;
+   A narrativa é: por que existe → o que organiza → como
+   funciona → o que permite → para quem é → como começar.
 
-export const comparison = {
-  othersTitle: "Outras plataformas",
-  othersHighlight: "de e-commerce",
-  othersSubtitle: "te obrigam a vender do jeito delas.",
-  othersPoints: [
-    "Gateway de pagamento obrigatório e taxa sobre cada venda",
-    "Checkout que ignora o WhatsApp — onde o seu cliente está",
-    "Temas engessados que não parecem a sua marca",
-    "Complexidade de ferramenta grande para operação enxuta",
+   Nenhum número, logo ou depoimento entra aqui enquanto não
+   houver prova real medida. O que sustenta a página é o
+   posicionamento, não a métrica inventada.
+   ========================================================= */
+
+export const tese = {
+  badge: "A tese",
+  title: "E-commerce profissional não deveria significar operação complicada.",
+  paragraphs: [
+    "À medida que uma operação cresce, catálogo, pedidos, clientes, canais e dados começam a se espalhar entre ferramentas, processos e tarefas manuais.",
+    "A Nowzecom reúne a base da operação em uma única plataforma para que sua equipe tenha mais controle sobre o negócio sem precisar administrar uma estrutura desnecessariamente complexa.",
   ],
-  ourTitle: "Nowzecom",
-  ourSubtitle: "Você vende do seu jeito.",
-  ourPoints: [
-    "Finalize no WhatsApp, com Pix ou por checkout externo",
-    "O dinheiro vai para os seus provedores, não para a plataforma",
-    "Tema com editor, cor da marca e domínio próprio",
-    "Catálogo profissional com variantes e multicanais",
-  ],
-};
-
-export const stats = [
-  { value: "+2.600", label: "lojas criadas na plataforma" },
-  { value: "+10.000", label: "pedidos registrados por dia" },
-  { value: "R$ 500M", label: "vendidos pelos nossos lojistas" },
-  { value: "99,9%", label: "de uptime garantido" },
-];
-
-export const niches = {
-  badge: "Para quem é a Nowzecom?",
-  title: "De quem está começando a quem já vende todo dia.",
-  subtitle:
-    "Se você vende produtos físicos pelo WhatsApp ou Instagram e quer uma loja profissional, a Nowzecom foi feita pra você.",
   items: [
     {
-      title: "MODA E VAREJO",
-      description:
-        "Catálogos grandes, variações de tamanho e cor e coleções sazonais sem perder o controle.",
+      title: "Uma plataforma central",
+      text: "Catálogo, pedidos, clientes e canais trabalhando sobre a mesma base.",
     },
     {
-      title: "PRODUTOS PERSONALIZADOS",
-      description:
-        "Mostre o catálogo na loja e negocie cada detalhe da personalização direto na conversa do WhatsApp.",
+      title: "Menos fragmentação",
+      text: "Reduza a quantidade de processos desconectados da operação.",
     },
     {
-      title: "QUEM VENDE NO WHATSAPP",
-      description:
-        "Transforme o catálogo de link em loja profissional — sem mudar o jeito que você já fecha as vendas.",
-    },
-    {
-      title: "LOJAS FÍSICAS",
-      description:
-        "Leve o balcão para a internet: pedidos, clientes e estoque centralizados em um painel só.",
-    },
-    {
-      title: "MULTICANAIS",
-      description:
-        "Publique produtos no Google, Meta, Pinterest e TikTok a partir de um único catálogo.",
+      title: "Estrutura para evoluir",
+      text: "Comece com o que sua operação precisa hoje e adicione novas capacidades conforme ela cresce.",
     },
   ],
-  ctaCardText:
-    "Se você quer vender mais sem trocar o jeito de vender, a Nowzecom foi feita para a sua loja.",
-  ctaLabel: "Criar minha loja",
-  logos: [
-    "ModaPrime",
-    "DropZone",
-    "ClubBox",
-    "InfoLab",
-    "MegaStore",
-    "VendeMais",
-    "TopShop",
-    "PetHouse",
+};
+
+export const plataforma = {
+  badge: "Arquitetura",
+  title: "Uma plataforma para conectar toda a operação.",
+  text: "A loja é apenas uma parte da operação. A Nowzecom conecta o que acontece na vitrine com o que sua equipe precisa administrar por trás dela.",
+  vitrineLabel: "Vitrine",
+  vitrineText: "A loja pública, com a sua marca e o seu domínio.",
+  baseLabel: "Nowzecom",
+  baseText: "A base que guarda e conecta as informações da operação.",
+  /* os cinco pilares que sustentam a operação — a ordem aqui é a
+     ordem em que eles aparecem no diagrama e nas seções seguintes */
+  nodes: [
+    { icon: "boxes", label: "Catálogo" },
+    { icon: "shopping-bag", label: "Pedidos" },
+    { icon: "users", label: "Clientes" },
+    { icon: "share", label: "Canais" },
+    { icon: "bar-chart", label: "Dados" },
   ],
+};
+
+export const operacao = {
+  badge: "Operação",
+  title: "Sua operação, organizada em um único lugar.",
+  subtitle:
+    "Pedidos, clientes, produtos e estoque no mesmo painel, sobre a mesma base de dados — sem planilha paralela para manter tudo de pé.",
+  items: [
+    {
+      viz: "pedidos",
+      title: "Pedidos",
+      text: "Acompanhe pedidos e mantenha as informações da operação organizadas em um único fluxo, com linha do tempo e status por pedido.",
+    },
+    {
+      viz: "clientes",
+      title: "Clientes",
+      text: "Centralize os dados necessários para acompanhar quem compra da sua empresa, com o histórico de pedidos de cada cliente.",
+    },
+    {
+      viz: "produtos",
+      title: "Produtos",
+      text: "Gerencie produtos, preços, imagens, variações e informações comerciais em um catálogo estruturado.",
+    },
+    {
+      viz: "estoque",
+      title: "Estoque",
+      text: "Controle a disponibilidade dos produtos e suas variações diretamente pela plataforma.",
+    },
+  ],
+};
+
+export const storefront = {
+  badge: "Vitrine",
+  title: "Sua operação por trás. Sua marca na frente.",
+  text: "Construa uma experiência de compra alinhada à identidade da sua empresa sem perder o controle operacional por trás da loja.",
+  items: [
+    {
+      title: "Identidade da marca",
+      text: "Use sua identidade visual — logo, favicon, cor da marca e páginas institucionais — e mantenha a experiência coerente com o restante da marca.",
+    },
+    {
+      title: "Domínio próprio",
+      text: "Utilize seu próprio domínio para construir um ativo digital da sua empresa.",
+    },
+    {
+      title: "Catálogo estruturado",
+      text: "Organize produtos, imagens, preços e variações para facilitar a navegação do cliente.",
+    },
+    {
+      title: "Experiência consistente",
+      text: "Mantenha vitrine e operação conectadas sobre a mesma estrutura, com editor de tema e pré-visualização.",
+    },
+  ],
+  demoLabel: "Vitrine ilustrativa",
+};
+
+export const catalogo = {
+  badge: "Catálogo",
+  title: "Um catálogo preparado para operações de verdade.",
+  text: "De um produto simples a catálogos com múltiplas opções e variações, a Nowzecom oferece uma estrutura organizada para manter as informações comerciais da sua loja sob controle.",
+  /* o visual mostra a estrutura; a lista abaixo dele é curta de
+     propósito — a seção não é uma parede de bullets */
+  items: [
+    {
+      title: "Variações e combinações",
+      text: "Opções, combinações e estoque por variante, incluindo o controle de vender sem estoque.",
+    },
+    {
+      title: "Preço e informação comercial",
+      text: "Preço, preço promocional, dimensões, frete e embalagem no mesmo cadastro.",
+    },
+    {
+      title: "Organização",
+      text: "Categorias, tags, categoria do Google e status de publicação para manter o catálogo navegável.",
+    },
+    {
+      title: "Entrada em escala",
+      text: "Importação por CSV e duplicação de produtos para montar e manter catálogos grandes.",
+    },
+  ],
+  demoLabel: "Exemplo ilustrativo",
+  demoProduct: {
+    name: "Produto de exemplo",
+    optionLabel: "Tamanho",
+    options: ["P", "M", "G", "GG"],
+    colorLabel: "Cor",
+    colors: ["Areia", "Grafite", "Preto"],
+    variantsLabel: "Variantes geradas",
+    variants: [
+      { name: "P · Areia", stock: "em estoque" },
+      { name: "M · Grafite", stock: "em estoque" },
+      { name: "G · Preto", stock: "sem estoque" },
+    ],
+  },
+};
+
+export const canais = {
+  badge: "Canais",
+  title: "Venda onde fizer sentido para o seu negócio.",
+  text: "Sua operação não precisa existir em um único canal. Organize sua base de produtos e conecte os pontos de contato que fazem parte da estratégia da sua empresa.",
+  /* WhatsApp entra na mesma linha dos outros: é um canal, não a tese
+     da plataforma */
+  items: [
+    { mark: "store", label: "Loja própria" },
+    { mark: "google", label: "Google" },
+    { mark: "meta", label: "Meta" },
+    { mark: "pinterest", label: "Pinterest" },
+    { mark: "tiktok", label: "TikTok" },
+    { mark: "whatsapp", label: "WhatsApp" },
+  ],
+  points: [
+    {
+      title: "Publicação por canal",
+      text: "Cada produto escolhe onde aparece, a partir de um único cadastro.",
+    },
+    {
+      title: "Uma base de produtos",
+      text: "Alterou o produto na plataforma, alterou a informação que alimenta os canais.",
+    },
+  ],
+  note: "A disponibilidade dos canais varia conforme o plano contratado e a configuração de cada loja.",
+};
+
+/* Extensibilidade.
+
+   A primeira versão virou três cartões enormes e vazios dentro de um
+   painel escuro: era a mesma lista de antes, só que embrulhada. Aqui
+   o argumento é mostrado, não enumerado — um evento saindo da
+   plataforma. API, webhook e integração são ditos em prosa, no rodapé
+   do bloco, e não viram três pares "título + frase". */
+export const extensibilidade = {
+  badge: "Extensibilidade",
+  title: "Uma plataforma que não precisa operar isolada.",
+  text: "Cada mudança relevante na operação vira um evento que a Nowzecom entrega para o sistema que você indicar — do ERP à automação que sua equipe já usa.",
+  evento: {
+    label: "webhook",
+    nome: "pedido.atualizado",
+    metodo: "POST",
+    destino: "https://seu-sistema.com.br/webhooks/nowzecom",
+    /* payload de exemplo: campos estruturais, sem valor que pareça
+       resultado de loja. A etiqueta avisa que é ilustrativo. */
+    payload: [
+      { chave: "evento", valor: '"pedido.atualizado"', tipo: "texto" },
+      { chave: "pedido_id", valor: '"a1c9f2"', tipo: "texto" },
+      { chave: "status", valor: '"pago"', tipo: "destaque" },
+      { chave: "itens", valor: "2", tipo: "numero" },
+      { chave: "cliente_id", valor: '"7b30e4"', tipo: "texto" },
+      { chave: "atualizado_em", valor: '"2026-08-27T09:14:00Z"', tipo: "texto" },
+    ],
+    demoLabel: "Exemplo ilustrativo",
+  },
+  /* as três capacidades, ditas em uma frase corrida em vez de lista */
+  rodape:
+    "O mesmo evento pode disparar um webhook para a sua URL, ser consultado depois pelos recursos de API ou alimentar uma integração já pronta — sem reconstruir a estrutura que você tem hoje.",
+  note: "Os recursos de API e webhook fazem parte dos planos a partir do Essential.",
+};
+
+export const visibilidade = {
+  badge: "Gestão",
+  title: "Decisões melhores começam com uma operação visível.",
+  text: "Acompanhe o que está acontecendo na loja e mantenha as informações mais importantes da operação acessíveis para sua equipe.",
+  /* Antes isto era uma lista de quatro recursos — o mesmo formato de
+     outras seis seções da página. Vira uma relação: cada coisa que
+     acontece na operação tem um lugar onde a equipe enxerga. É o que
+     a seção afirma de fato, e não cabe em lista de features. */
+  colunas: { evento: "O que acontece na operação", onde: "Onde sua equipe vê" },
+  linhas: [
+    {
+      evento: "Uma venda é registrada",
+      onde: "Indicadores de vendas, pedidos e ticket médio na abertura do painel",
+      viz: "kpi",
+    },
+    {
+      evento: "Um período fecha",
+      onde: "Relatórios por tipo — vendas, produtos e clientes",
+      viz: "barras",
+    },
+    {
+      evento: "Alguém navega e compra na vitrine",
+      onde: "Eventos de e-commerce do GA4, por Google Tag Manager em cada loja",
+      viz: "medicao",
+    },
+    {
+      evento: "A equipe altera algo no painel",
+      onde: "Log de atividades, com permissões por membro",
+      viz: "log",
+    },
+  ],
+  demoLabel: "Dados ilustrativos",
+  demoNote:
+    "Os números exibidos nas ilustrações desta página são demonstrativos: não representam resultados da Nowzecom nem de lojas reais.",
+  /* versão curta, para o pé do mockup do hero: ali a etiqueta dentro do
+     painel já diz "Dados ilustrativos", e a frase longa virava um
+     terceiro bloco de texto miúdo em sequência */
+  demoNoteCurta: "Painel demonstrativo — números ilustrativos.",
+};
+
+export const estrutura = {
+  badge: "Posicionamento",
+  title: "Você precisa de estrutura. Não de complexidade.",
+  paragraphs: [
+    "À medida que uma operação cresce, é natural precisar de mais controle, mais organização e mais possibilidades.",
+    "Isso não significa que sua equipe precise carregar processos, ferramentas e configurações que não fazem sentido para o estágio do negócio.",
+    "A Nowzecom foi construída para entregar a estrutura necessária para operar um e-commerce profissional mantendo a plataforma clara e administrável.",
+  ],
+  items: [
+    {
+      title: "Capacidade",
+      text: "Estrutura para lidar com uma operação de e-commerce real.",
+    },
+    {
+      title: "Clareza",
+      text: "Uma plataforma que sua equipe consegue entender e administrar.",
+    },
+    {
+      title: "Evolução",
+      text: "Uma base que acompanha novas necessidades conforme o negócio amadurece.",
+    },
+  ],
+};
+
+export const paraQuem = {
+  badge: "Para quem é",
+  title: "Para operações que precisam de estrutura para crescer.",
+  subtitle:
+    "Cinco perfis de operação, não uma lista de nichos. O que eles têm em comum é a necessidade de uma base organizada por trás da venda.",
+  items: [
+    {
+      title: "Marcas próprias",
+      text: "Para empresas que querem construir a operação digital em torno da própria marca e da própria base de clientes.",
+    },
+    {
+      title: "Varejo",
+      text: "Para operações que precisam organizar catálogo, estoque, pedidos e canais em uma estrutura central.",
+    },
+    {
+      title: "Operações com catálogo complexo",
+      text: "Para negócios com produtos, variações, combinações, categorias ou grande volume de informações comerciais.",
+    },
+    {
+      title: "Negócios multicanal",
+      text: "Para empresas que distribuem produtos em diferentes canais e precisam manter uma base organizada por trás dessa operação.",
+    },
+    {
+      title: "Empresas em transição",
+      text: "Para negócios que cresceram além de processos improvisados e precisam transformar a operação digital em uma estrutura profissional.",
+    },
+  ],
+};
+
+export const planosTeaser = {
+  badge: "Planos",
+  title: "Um plano para cada estágio da operação.",
+  text: "Os planos acompanham a maturidade da operação: mais volume de pedidos, mais pessoas no painel e mais recursos de gestão conforme o negócio avança.",
+  ctaLabel: "Ver planos e preços",
+  ctaHref: "/planos",
+  note: "Sem fidelidade. A Nowzecom não cobra comissão sobre as vendas da sua loja.",
+};
+
+export const ctaFinal = {
+  title:
+    "Construa sua operação de e-commerce sobre uma base preparada para evoluir.",
+  subtitle:
+    "Centralize sua loja, catálogo, pedidos, clientes e canais em uma plataforma criada para acompanhar o próximo estágio do seu negócio.",
+  ctaPrimary: "Criar minha loja",
+  ctaPrimaryHref: "/planos",
+  ctaSecondary: "Agendar demonstração",
+  ctaSecondaryHref: "/demo",
 };
 
 export const plans = {
@@ -263,46 +456,49 @@ export const plans = {
   note: "Todos os planos incluem loja, checkout, estoque e suporte humano. Cancele a renovação quando quiser.",
 };
 
+/* A FAQ responde objeção de compra, não serve de vitrine de recurso.
+   Toda resposta aqui só descreve o que existe no produto: onde a
+   capacidade depende de plano ou de configuração, a resposta diz. */
 export const faq = {
   badge: "Perguntas frequentes",
-  titleLine1: "Provavelmente você tenha",
-  titleLine2: "alguma dessas dúvidas",
+  titleLine1: "As perguntas que aparecem",
+  titleLine2: "antes da decisão",
   items: [
     {
-      q: "Preciso de gateway de pagamento para começar a vender?",
-      a: "Não. A finalização padrão é pelo WhatsApp: o cliente monta o carrinho na sua loja, o pedido fica salvo no painel e a conversa abre no seu WhatsApp com os itens prontos. Quando quiser, você pluga Pix pela sua conta Mercado Pago ou um checkout externo (Yampi, Cartpanda) — sem trocar de plataforma.",
+      q: "A Nowzecom substitui a plataforma de e-commerce que uso hoje?",
+      a: "A Nowzecom é uma plataforma de e-commerce completa: vitrine pública com tema, marca e domínio próprios, e um painel para administrar catálogo, pedidos, clientes e equipe. A forma de finalizar a compra é configurada por loja — pelo WhatsApp, com Pix pela sua conta do Mercado Pago ou por checkout externo (Yampi, Cartpanda). Se ela substitui a sua plataforma atual depende do que a sua operação usa hoje: o time consegue avaliar isso com você em uma demonstração.",
     },
     {
-      q: "A Nowzecom fica com parte das minhas vendas?",
-      a: "Não. Você paga só a assinatura. O dinheiro das vendas vai direto para os seus provedores (WhatsApp/negociação, Mercado Pago, Yampi, Cartpanda) — a plataforma nunca intermedia o pagamento nem armazena dados de cartão.",
+      q: "Consigo trazer uma operação que já existe?",
+      a: "O catálogo entra por importação em CSV, com duplicação de produtos para acelerar o cadastro, e a integração nativa com a Yampi sincroniza produtos, variações e imagens. O domínio próprio é apontado para a sua loja na plataforma. Histórico de pedidos e de clientes não é migrado automaticamente — nesses casos, fale com o time antes de começar.",
     },
     {
-      q: "Como funciona a venda pelo WhatsApp na prática?",
-      a: "O cliente navega na sua vitrine, adiciona produtos ao carrinho (sem precisar de login) e, ao finalizar, o pedido é registrado na plataforma e uma mensagem pronta com todos os itens abre no seu WhatsApp. A negociação e o pagamento acontecem na conversa, do jeito que você já faz.",
+      q: "Posso usar meu próprio domínio e a identidade da minha marca?",
+      a: "Sim. Cada loja tem domínio próprio, editor de tema com pré-visualização, cor da marca, logo, favicon, menus de navegação e páginas institucionais. A vitrine é da sua empresa, não da plataforma.",
     },
     {
-      q: "Posso usar meu próprio domínio e a minha marca?",
-      a: "Sim. Cada loja tem tema personalizável com editor e preview, cor da marca, logo, favicon, páginas institucionais e domínio próprio. A loja é sua e parece sua.",
+      q: "A plataforma suporta produtos com variações?",
+      a: "Sim. Produtos com opções e combinações, estoque por variante, controle de vender sem estoque, múltiplas imagens, preço e preço promocional, dimensões e frete. A organização usa categorias, tags, categoria do Google e status de publicação.",
     },
     {
-      q: "Como funciona o catálogo de produtos?",
-      a: "Produtos com variantes (opções e combinações), estoque por variante, múltiplas imagens, preço promocional, frete e dimensões. Dá para duplicar produtos e importar o catálogo inteiro por CSV.",
-    },
-    {
-      q: "Consigo vender em outros canais além da loja?",
-      a: "Sim. Cada produto escolhe onde aparece: loja online, Google Shopping, Meta, Pinterest e TikTok, por feeds de catálogo. E com Google Tag Manager por loja, os eventos de e-commerce (GA4) ficam completos, incluindo compra.",
+      q: "Posso conectar a Nowzecom a outros sistemas?",
+      a: "Sim, dentro do que a plataforma expõe hoje: recursos de API e webhooks para conectar sistemas e acionar fluxos externos, disponíveis nos planos a partir do Essential. Também existem integrações prontas — Mercado Pago e Yampi — e Google Tag Manager por loja para a camada de medição.",
     },
     {
       q: "Minha equipe pode usar a plataforma junto comigo?",
-      a: "Sim. Você convida vendedores e gestores com papéis e permissões específicas por loja, com registro de atividades. Uma mesma conta também pode ter várias lojas, com seletor para alternar entre elas.",
+      a: "Sim. Você convida membros por loja, com papéis e permissões granulares e registro das atividades no painel. O número de membros varia conforme o plano. Uma mesma conta também pode administrar várias lojas, com seletor para alternar entre elas.",
     },
     {
-      q: "E se eu precisar de ajuda?",
-      a: "Você conta com suporte humano de resposta rápida em todos os planos, por chat e pelo WhatsApp — sem robô no meio e sem fila de atendimento automática.",
+      q: "Como funciona o suporte?",
+      a: "Todos os planos têm suporte humano. O canal acompanha o plano: chat no Starter, chat e e-mail no Essential, atendimento prioritário no Pro e prazo de atendimento acordado no Enterprise. Não publicamos um SLA em número porque ele ainda não é medido e divulgado formalmente.",
+    },
+    {
+      q: "Existe ajuda para configurar a loja no início?",
+      a: "Sim. Se a sua equipe precisar de apoio na configuração inicial, o time da Nowzecom ajuda a preparar a estrutura da loja: organização do catálogo, configuração visual, domínio e canais de venda. No plano Enterprise, a implantação assistida e a migração fazem parte do próprio plano.",
     },
   ],
   ctaText:
-    "Ainda não encontrou a sua dúvida? Nosso time está pronto para te mostrar a plataforma na prática.",
+    "Ficou uma dúvida específica da sua operação? O time pode mostrar a plataforma na prática, com o seu caso em mente.",
   ctaLabel: "Agendar demonstração",
 };
 
@@ -528,8 +724,10 @@ export const footer = {
     {
       title: "Plataforma",
       links: [
-        { label: "Recursos", href: "/#recursos" },
-        { label: "Nichos", href: "/#nichos" },
+        { label: "A plataforma", href: "/#plataforma" },
+        { label: "Operação", href: "/#operacao" },
+        { label: "Canais", href: "/#canais" },
+        { label: "Para quem é", href: "/#para-quem" },
         { label: "Planos", href: "/planos" },
         { label: "Dúvidas frequentes", href: "/#faq" },
       ],
@@ -554,12 +752,14 @@ export const footer = {
      liga/desliga a exibição vivem em data/empresa.ts. */
   social: empresa.social.ativo ? empresa.social.perfis : [],
 
-  /* Card de largura total acima do rodapé: serviço de montagem da loja. */
-  serviceBadge: "Montagem assistida",
-  serviceTitle: "Com dificuldade? A gente monta a sua loja.",
+  /* Card de largura total acima do rodapé: a entrada assistida na
+     plataforma. É onboarding, não serviço informal de montagem — o
+     texto foi reescrito para dizer isso. */
+  serviceBadge: "Onboarding assistido",
+  serviceTitle: "Comece com sua operação bem estruturada.",
   serviceText:
-    "Nossa equipe cadastra os seus produtos, configura o tema com a sua marca e conecta o checkout do seu jeito. Você aprova e já começa a receber pedidos.",
-  serviceCtaLabel: "Quero ajuda para montar",
+    "Se sua equipe precisar de apoio na configuração inicial, o time da Nowzecom ajuda a preparar a estrutura da loja: organização do catálogo, configuração visual, domínio e canais de venda.",
+  serviceCtaLabel: "Falar com a equipe",
   serviceCtaHref: "/demo",
   /* Decreto 7.962/2013, art. 2º: nome empresarial, CNPJ e endereço
      físico em local de destaque. Razão social e CNPJ ficam aqui, no

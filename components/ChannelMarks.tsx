@@ -84,3 +84,52 @@ export function TikTokMark({ size = 22, className }: MarkProps) {
     </svg>
   );
 }
+
+export function PinterestMark({ size = 22, className }: MarkProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      {/* círculo da marca com o "P" dentro. A primeira versão tentava
+          desenhar a cauda inclinada do logo real e, a 20px, virava um
+          rabisco: o P chapado é o que se lê no tamanho em que a marca
+          aparece na fileira de canais. */}
+      <circle cx="12" cy="12" r="9" />
+      <path d="M10 17V7.6h2.6a2.9 2.9 0 0 1 0 5.8H10" />
+    </svg>
+  );
+}
+
+export function LojaMark({ size = 22, className }: MarkProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      {/* toldo e caixa da loja — desenhado aqui para ficar na mesma
+          família de traço das outras marcas, e não parecer um ícone
+          de outra biblioteca no meio da fileira */}
+      <path d="M4 9.5h16" />
+      <path d="M4 9.5 5.4 5h13.2L20 9.5" />
+      <path d="M5.5 9.5V19h13V9.5" />
+      <path d="M10 19v-4.5h4V19" />
+    </svg>
+  );
+}

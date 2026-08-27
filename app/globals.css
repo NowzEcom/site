@@ -290,6 +290,12 @@ body {
   }
 }
 
+/* o mesmo título, sobre bloco escuro — evita `!text-white` solto no
+   JSX e mantém a cor de título vindo do CSS, como manda o sistema */
+.section-title--invert {
+  color: #fff;
+}
+
 .section-sub {
   color: var(--color-text-muted);
   font-size: 1.0625rem; /* 17px */

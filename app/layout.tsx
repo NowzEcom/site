@@ -11,13 +11,15 @@ const geist = Geist({
 });
 
 const descricao =
-  "Loja, estoque, marketing, atendimento e dados em tempo real — tudo em um só painel, feito para escalar junto com você.";
+  "Centralize loja, catálogo, pedidos, clientes e canais em uma plataforma de e-commerce preparada para acompanhar o crescimento da sua operação.";
 
 export const metadata: Metadata = {
   /* sem metadataBase, toda URL relativa de OG/canonical vira relativa
      e os previews de compartilhamento quebram */
   metadataBase: new URL(empresa.site),
   title: {
+    /* o title é a primeira frase de posicionamento que o mercado lê:
+       categoria (plataforma de e-commerce) e para quem ela é */
     default: `${brand.name} — ${brand.tagline}`,
     /* subpáginas já trazem o sufixo no próprio title, então o template
        fica reservado para páginas futuras que não tragam */
