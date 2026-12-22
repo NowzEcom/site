@@ -35,8 +35,8 @@ export const empresa = {
     "Rua 5, Chácara 114 — Vicente Pires, Brasília/DF, CEP 72006-170",
 
   /* ---- contato ---- */
-  emailGeral: "contato@nowzecom.com",
-  emailPrivacidade: "privacidade@nowzecom.com",
+  emailGeral: "contato@nowzecom.com.br",
+  emailPrivacidade: "privacidade@nowzecom.com.br",
 
   whatsapp: {
     /* formato E.164, sem símbolos — é o que o wa.me espera */
@@ -51,14 +51,14 @@ export const empresa = {
      precisam ser divulgados publicamente. */
   encarregado: {
     nome: "Guilherme Sales Xavier",
-    email: "privacidade@nowzecom.com",
+    email: "privacidade@nowzecom.com.br",
   },
 
   /* ---- digital ---- */
-  site: "https://nowzecom.com",
-  siteExibicao: "nowzecom.com",
-  painel: "https://admin.nowzecom.com",
-  painelExibicao: "admin.nowzecom.com",
+  site: "https://nowzecom.com.br",
+  siteExibicao: "nowzecom.com.br",
+  painel: "https://admin.nowzecom.com.br",
+  painelExibicao: "admin.nowzecom.com.br",
 
   /* ---- jurídico ---- */
   foro: "Brasília, Distrito Federal",
