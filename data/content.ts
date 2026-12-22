@@ -379,7 +379,7 @@ export const plans = {
         "Suporte por chat",
       ],
       cta: "Comece agora",
-      ctaHref: empresa.painel,
+      ctaHref: empresa.painel ?? "/demo",
       variant: "default" as const,
     },
     {
@@ -396,7 +396,7 @@ export const plans = {
         "Suporte por chat e e-mail",
       ],
       cta: "Comece agora",
-      ctaHref: empresa.painel,
+      ctaHref: empresa.painel ?? "/demo",
       variant: "default" as const,
     },
     {
@@ -413,7 +413,7 @@ export const plans = {
         "Suporte prioritário",
       ],
       cta: "Comece agora",
-      ctaHref: empresa.painel,
+      ctaHref: empresa.painel ?? "/demo",
       variant: "popular" as const,
       tag: "Mais popular",
     },
@@ -603,7 +603,7 @@ export const legal = {
       {
         heading: "1. Quem somos",
         paragraphs: [
-          `A Nowzecom é a plataforma de criação de lojas virtuais operada por ${empresa.razaoSocial}, inscrita no CNPJ sob o nº ${empresa.cnpj}, com sede em ${empresa.enderecoLinha} ("nós"). A plataforma está disponível em ${empresa.siteExibicao}, com painel do lojista em ${empresa.painelExibicao} e vitrines públicas dos lojistas.`,
+          `A Nowzecom é a plataforma de criação de lojas virtuais operada por ${empresa.razaoSocial}, inscrita no CNPJ sob o nº ${empresa.cnpj}, com sede em ${empresa.enderecoLinha} ("nós"). A plataforma está disponível em ${empresa.siteExibicao}, com painel do lojista e vitrines públicas dos lojistas.`,
           "Esta política explica como coletamos, usamos e protegemos os seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD). Para os fins da LGPD, atuamos como controladora dos dados coletados neste site.",
         ],
       },

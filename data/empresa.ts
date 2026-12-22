@@ -35,8 +35,10 @@ export const empresa = {
     "Rua 5, Chácara 114 — Vicente Pires, Brasília/DF, CEP 72006-170",
 
   /* ---- contato ---- */
-  emailGeral: "contato@nowzecom.com.br",
-  emailPrivacidade: "privacidade@nowzecom.com.br",
+  /* caixas da Eskalei, mesma pessoa jurídica: o site ainda não tem
+     domínio próprio, então não existe e-mail @nowzecom */
+  emailGeral: "contato@eskalei.com.br",
+  emailPrivacidade: "privacidade@eskalei.com.br",
 
   whatsapp: {
     /* formato E.164, sem símbolos — é o que o wa.me espera */
@@ -51,14 +53,16 @@ export const empresa = {
      precisam ser divulgados publicamente. */
   encarregado: {
     nome: "Guilherme Sales Xavier",
-    email: "privacidade@nowzecom.com.br",
+    email: "privacidade@eskalei.com.br",
   },
 
   /* ---- digital ---- */
-  site: "https://nowzecom.com.br",
-  siteExibicao: "nowzecom.com.br",
-  painel: "https://admin.nowzecom.com.br",
-  painelExibicao: "admin.nowzecom.com.br",
+  site: "https://nowzecom.eskalei.com.br",
+  siteExibicao: "nowzecom.eskalei.com.br",
+  /* Painel do lojista ainda fora do ar (22/12/2026). Com null, o
+     "Entrar" some do menu e o "Comece agora" dos planos leva para
+     /demo. Quando o painel subir, basta pôr a URL dele aqui. */
+  painel: null as string | null,
 
   /* ---- jurídico ---- */
   foro: "Brasília, Distrito Federal",

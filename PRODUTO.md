@@ -18,8 +18,8 @@ própria loja virtual, com:
   clientes, equipe, aparência e configurações.
 - **Checkout plugável** — o grande diferencial: a loja escolhe COMO vende.
 
-O produto vive em **nowzecom.com.br** (landing page e institucional), com o
-painel do lojista em **admin.nowzecom.com.br** e cada loja pública acessível por
+O produto vive em **nowzecom.eskalei.com.br** (landing page e institucional), com o
+painel do lojista em endereço próprio (ainda fora do ar) e cada loja pública acessível por
 slug ou domínio próprio do lojista.
 
 ## 2. O diferencial: checkout plugável, WhatsApp em primeiro lugar
@@ -105,7 +105,7 @@ próprio nem toca em dados de cartão.
 - **Equipe/RBAC**: membros por loja com papéis e permissões granulares; log de
   atividades.
 - **Billing**: assinatura Pro (R$ 49/mês) via Kiwify.
-- **Central de Ajuda** pública (nowzecom.com.br/ajuda) com gestão de artigos.
+- **Central de Ajuda** pública (nowzecom.eskalei.com.br/ajuda) com gestão de artigos.
 - **Domínio próprio** por loja.
 
 ## 5. Arquitetura em uma linha (contexto técnico)
