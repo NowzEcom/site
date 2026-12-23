@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight, Award, HeadsetIcon, Repeat } from "lucide-react";
 import { brand, parceiros } from "@/data/content";
+import { empresa } from "@/data/empresa";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Badge from "@/components/Badge";
@@ -72,7 +73,7 @@ export default function ParceirosPage() {
                 {parceiros.ctaText}
               </p>
               <a
-                href="/demo"
+                href={empresa.whatsapp.href}
                 className="btn btn-md btn-white shrink-0"
               >
                 {parceiros.ctaLabel}

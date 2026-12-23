@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarDays } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ctaFinal } from "@/data/content";
 import Reveal from "../Reveal";
 
@@ -33,13 +33,6 @@ export default function CtaFinal() {
               >
                 {ctaFinal.ctaPrimary}
                 <ArrowRight size={18} strokeWidth={1.75} />
-              </a>
-              <a
-                href={ctaFinal.ctaSecondaryHref}
-                className="btn btn-lg btn-glass"
-              >
-                <CalendarDays size={17} strokeWidth={1.75} />
-                {ctaFinal.ctaSecondary}
               </a>
             </div>
           </div>

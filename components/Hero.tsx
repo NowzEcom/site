@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, CalendarDays } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { hero, visibilidade } from "@/data/content";
 import DashboardMockup from "./DashboardMockup";
 
@@ -51,15 +51,10 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
         >
-          {/* no mobile os dois botões ocupam a largura toda: alvo de
-              toque inteiro em vez de dois retângulos centrais */}
+          {/* no mobile o botão ocupa a largura toda: alvo de toque inteiro */}
           <a href={hero.ctaPrimaryHref} className="btn btn-lg btn-primary w-full sm:w-auto">
             {hero.ctaPrimary}
             <ArrowRight size={18} strokeWidth={1.75} />
-          </a>
-          <a href="/demo" className="btn btn-lg btn-ghost w-full sm:w-auto">
-            <CalendarDays size={17} strokeWidth={1.75} />
-            {hero.ctaSecondary}
           </a>
         </motion.div>
 

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CalendarDays, Plus } from "lucide-react";
+import { MessageCircle, Plus } from "lucide-react";
 import { faq } from "@/data/content";
 import Badge from "./Badge";
 import Reveal from "./Reveal";
@@ -36,10 +36,10 @@ export default function Faq() {
                 {faq.ctaText}
               </p>
               <a
-                href="/demo"
+                href={faq.ctaHref}
                 className="btn btn-md btn-primary mt-8"
               >
-                <CalendarDays size={16} />
+                <MessageCircle size={16} />
                 {faq.ctaLabel}
               </a>
             </div>

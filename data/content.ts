@@ -28,7 +28,6 @@ export const hero = {
   microcopy: "Da vitrine à operação, tudo conectado.",
   ctaPrimary: "Criar minha loja",
   ctaPrimaryHref: empresa.cadastro,
-  ctaSecondary: "Agendar demonstração",
 };
 
 /* =========================================================
@@ -348,8 +347,6 @@ export const ctaFinal = {
     "Centralize sua loja, catálogo, pedidos, clientes e canais em uma plataforma criada para acompanhar o próximo estágio do seu negócio.",
   ctaPrimary: "Criar minha loja",
   ctaPrimaryHref: empresa.cadastro,
-  ctaSecondary: "Agendar demonstração",
-  ctaSecondaryHref: "/demo",
 };
 
 export const plans = {
@@ -432,7 +429,7 @@ export const plans = {
         "Treinamento para o time",
       ],
       cta: "Falar com vendas",
-      ctaHref: "/demo",
+      ctaHref: empresa.whatsapp.href,
       variant: "brand" as const,
     },
   ],
@@ -467,7 +464,7 @@ export const faq = {
   items: [
     {
       q: "A Nowzecom substitui a plataforma de e-commerce que uso hoje?",
-      a: "A Nowzecom é uma plataforma de e-commerce completa: vitrine pública com tema, marca e domínio próprios, e um painel para administrar catálogo, pedidos, clientes e equipe. A forma de finalizar a compra é configurada por loja — pelo WhatsApp, com Pix pela sua conta do Mercado Pago ou por checkout externo (Yampi, Cartpanda). Se ela substitui a sua plataforma atual depende do que a sua operação usa hoje: o time consegue avaliar isso com você em uma demonstração.",
+      a: "A Nowzecom é uma plataforma de e-commerce completa: vitrine pública com tema, marca e domínio próprios, e um painel para administrar catálogo, pedidos, clientes e equipe. A forma de finalizar a compra é configurada por loja — pelo WhatsApp, com Pix pela sua conta do Mercado Pago ou por checkout externo (Yampi, Cartpanda). Se ela substitui a sua plataforma atual depende do que a sua operação usa hoje: fale com o time, que avalia isso com você.",
     },
     {
       q: "Consigo trazer uma operação que já existe?",
@@ -499,39 +496,9 @@ export const faq = {
     },
   ],
   ctaText:
-    "Ficou uma dúvida específica da sua operação? O time pode mostrar a plataforma na prática, com o seu caso em mente.",
-  ctaLabel: "Agendar demonstração",
-};
-
-export const demo = {
-  badge: "Agendar demo",
-  titleLine1: "Veja a Nowzecom",
-  titleLine2: "funcionando na prática.",
-  subtitle:
-    "30 minutos com um especialista, sem compromisso. Veja a plataforma funcionando com a sua operação em mente: catálogo, pedidos, clientes e canais.",
-  bullets: [
-    "Demonstração guiada da vitrine e do painel",
-    "Como o seu catálogo entra na plataforma, com variações e importação",
-    "Quais canais e formas de recebimento fazem sentido para a sua operação",
-    "Resposta para as dúvidas específicas do seu caso",
-  ],
-  form: {
-    name: "Nome completo",
-    email: "E-mail profissional",
-    whatsapp: "WhatsApp",
-    revenue: "Faturamento mensal",
-    revenueOptions: [
-      "Ainda não vendo online",
-      "Até R$ 10 mil",
-      "R$ 10 mil a R$ 50 mil",
-      "R$ 50 mil a R$ 200 mil",
-      "Acima de R$ 200 mil",
-    ],
-    message: "Conte um pouco sobre a sua operação (opcional)",
-    submit: "Agendar demonstração",
-    success:
-      "Recebemos o seu pedido! Nosso time entra em contato em até 1 dia útil para agendar a demonstração.",
-  },
+    "Ficou uma dúvida específica da sua operação? Fale com o time e conte o seu caso.",
+  ctaLabel: "Falar no WhatsApp",
+  ctaHref: empresa.whatsapp.href,
 };
 
 /* /sobre — alinhado ao posicionamento da home.
@@ -611,7 +578,7 @@ export const legal = {
       {
         heading: "2. Dados que coletamos",
         paragraphs: [
-          "Coletamos os dados que você nos fornece diretamente — como nome, e-mail e telefone ao preencher formulários de contato ou agendamento de demonstração — e dados de navegação coletados automaticamente, como endereço IP, tipo de navegador e páginas visitadas, por meio de cookies e tecnologias semelhantes.",
+          "Coletamos os dados que você nos fornece diretamente — como nome, e-mail e telefone ao criar a sua conta ou falar com a gente — e dados de navegação coletados automaticamente, como endereço IP, tipo de navegador e páginas visitadas, por meio de cookies e tecnologias semelhantes.",
         ],
       },
       {
@@ -624,7 +591,7 @@ export const legal = {
       {
         heading: "4. Como usamos os seus dados",
         paragraphs: [
-          "Utilizamos os dados para: responder às suas solicitações de contato e demonstração; enviar comunicações sobre produtos e novidades (com o seu consentimento); melhorar a experiência de navegação no site; e cumprir obrigações legais.",
+          "Utilizamos os dados para: criar e manter a sua conta; responder às suas solicitações de contato; enviar comunicações sobre produtos e novidades (com o seu consentimento); melhorar a experiência de navegação no site; e cumprir obrigações legais.",
         ],
       },
       {
@@ -742,7 +709,6 @@ export const footer = {
       links: [
         { label: "Sobre nós", href: "/sobre" },
         { label: "Seja parceiro", href: "/parceiros" },
-        { label: "Agendar demo", href: "/demo" },
       ],
     },
     {
@@ -765,7 +731,7 @@ export const footer = {
   serviceText:
     "Se sua equipe precisar de apoio na configuração inicial, o time da Nowzecom ajuda a preparar a estrutura da loja: organização do catálogo, configuração visual, domínio e canais de venda.",
   serviceCtaLabel: "Falar com a equipe",
-  serviceCtaHref: "/demo",
+  serviceCtaHref: empresa.whatsapp.href,
   /* Decreto 7.962/2013, art. 2º: nome empresarial, CNPJ e endereço
      físico em local de destaque. Razão social e CNPJ ficam aqui, no
      rodapé de todas as páginas.

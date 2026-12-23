@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight, Quote } from "lucide-react";
 import { brand, sobre } from "@/data/content";
+import { empresa } from "@/data/empresa";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Badge from "@/components/Badge";
@@ -128,10 +129,10 @@ export default function SobrePage() {
           <Reveal delay={0.3}>
             <div className="card-brand glow mx-auto mt-16 flex max-w-3xl flex-col items-center gap-6 p-10 text-center sm:flex-row sm:justify-between sm:text-left">
               <p className="text-lg font-semibold leading-relaxed text-ink">
-                Quer ver a plataforma funcionando com a sua loja?
+                Pronto para montar a sua loja?
               </p>
-              <a href="/demo" className="btn btn-md btn-white shrink-0">
-                Agendar demonstração
+              <a href={empresa.cadastro} className="btn btn-md btn-white shrink-0">
+                Criar minha loja
                 <ArrowRight size={16} />
               </a>
             </div>

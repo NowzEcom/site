@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight, CreditCard, Headphones, ShieldCheck } from "lucide-react";
 import { brand, plans } from "@/data/content";
+import { empresa } from "@/data/empresa";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Faq from "@/components/Faq";
@@ -87,7 +88,7 @@ export default function PlanosPage() {
                 Fale com o nosso time. A gente olha a sua operação e diz qual
                 plano faz sentido — sem empurrar o mais caro.
               </p>
-              <a href="/demo" className="btn btn-md btn-accent">
+              <a href={empresa.whatsapp.href} className="btn btn-md btn-accent">
                 Falar com um especialista
                 <ArrowRight size={16} strokeWidth={1.75} />
               </a>

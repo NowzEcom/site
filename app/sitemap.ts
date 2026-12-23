@@ -7,7 +7,6 @@ import { empresa } from "@/data/empresa";
 const rotas = [
   { caminho: "", prioridade: 1.0, frequencia: "weekly" as const },
   { caminho: "/planos", prioridade: 0.9, frequencia: "weekly" as const },
-  { caminho: "/demo", prioridade: 0.8, frequencia: "monthly" as const },
   { caminho: "/parceiros", prioridade: 0.6, frequencia: "monthly" as const },
   { caminho: "/sobre", prioridade: 0.5, frequencia: "monthly" as const },
   {
