@@ -15,8 +15,8 @@ export const nav = {
   loginLabel: "Entrar",
   /* quem já é lojista vai para o painel, não para a página de preços */
   loginHref: empresa.painel,
-  ctaLabel: "Ver planos",
-  ctaHref: "/planos",
+  ctaLabel: "Criar conta",
+  ctaHref: empresa.cadastro,
 };
 
 export const hero = {
@@ -27,6 +27,7 @@ export const hero = {
     "Centralize catálogo, pedidos, clientes e canais em uma plataforma de e-commerce preparada para acompanhar sua operação sem adicionar complexidade desnecessária.",
   microcopy: "Da vitrine à operação, tudo conectado.",
   ctaPrimary: "Criar minha loja",
+  ctaPrimaryHref: empresa.cadastro,
   ctaSecondary: "Agendar demonstração",
 };
 
@@ -346,7 +347,7 @@ export const ctaFinal = {
   subtitle:
     "Centralize sua loja, catálogo, pedidos, clientes e canais em uma plataforma criada para acompanhar o próximo estágio do seu negócio.",
   ctaPrimary: "Criar minha loja",
-  ctaPrimaryHref: "/planos",
+  ctaPrimaryHref: empresa.cadastro,
   ctaSecondary: "Agendar demonstração",
   ctaSecondaryHref: "/demo",
 };
@@ -379,7 +380,7 @@ export const plans = {
         "Suporte por chat",
       ],
       cta: "Comece agora",
-      ctaHref: empresa.painel ?? "/demo",
+      ctaHref: empresa.cadastro,
       variant: "default" as const,
     },
     {
@@ -396,7 +397,7 @@ export const plans = {
         "Suporte por chat e e-mail",
       ],
       cta: "Comece agora",
-      ctaHref: empresa.painel ?? "/demo",
+      ctaHref: empresa.cadastro,
       variant: "default" as const,
     },
     {
@@ -413,7 +414,7 @@ export const plans = {
         "Suporte prioritário",
       ],
       cta: "Comece agora",
-      ctaHref: empresa.painel ?? "/demo",
+      ctaHref: empresa.cadastro,
       variant: "popular" as const,
       tag: "Mais popular",
     },

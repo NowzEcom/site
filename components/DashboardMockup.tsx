@@ -10,7 +10,8 @@ import {
   ShoppingBag,
   TrendingUp,
 } from "lucide-react";
-import { brand, visibilidade } from "@/data/content";
+import { visibilidade } from "@/data/content";
+import { empresa } from "@/data/empresa";
 
 const bars = [42, 58, 45, 70, 62, 84, 76, 95, 88, 100, 92, 110];
 
@@ -46,7 +47,7 @@ export default function DashboardMockup() {
         <span className="h-2.5 w-2.5 rounded-full bg-border" />
         <span className="h-2.5 w-2.5 rounded-full bg-border" />
         <span className="ml-3 text-[11px] text-faint">
-          app.{brand.name.toLowerCase()}.com.br
+          {new URL(empresa.painel).host}
         </span>
       </div>
 

@@ -51,14 +51,12 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-5 md:flex">
-          {nav.loginHref && (
-            <a
-              href={nav.loginHref}
-              className="text-sm text-white transition-colors hover:text-accent"
-            >
-              {nav.loginLabel}
-            </a>
-          )}
+          <a
+            href={nav.loginHref}
+            className="text-sm text-white transition-colors hover:text-accent"
+          >
+            {nav.loginLabel}
+          </a>
           {/* sobre preto a laranja tem contraste de sobra e pode liderar */}
           <a href={nav.ctaHref} className="btn btn-sm btn-accent">
             {nav.ctaLabel}
@@ -106,15 +104,13 @@ export default function Header() {
               >
                 {nav.ctaLabel}
               </a>
-              {nav.loginHref && (
-                <a
-                  href={nav.loginHref}
-                  onClick={() => setOpen(false)}
-                  className="btn btn-md btn-glass w-full"
-                >
-                  {nav.loginLabel}
-                </a>
-              )}
+              <a
+                href={nav.loginHref}
+                onClick={() => setOpen(false)}
+                className="btn btn-md btn-glass w-full"
+              >
+                {nav.loginLabel}
+              </a>
             </div>
           </nav>
         </div>

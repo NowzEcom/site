@@ -53,7 +53,7 @@ export default function Hero() {
         >
           {/* no mobile os dois botões ocupam a largura toda: alvo de
               toque inteiro em vez de dois retângulos centrais */}
-          <a href="/planos" className="btn btn-lg btn-primary w-full sm:w-auto">
+          <a href={hero.ctaPrimaryHref} className="btn btn-lg btn-primary w-full sm:w-auto">
             {hero.ctaPrimary}
             <ArrowRight size={18} strokeWidth={1.75} />
           </a>

@@ -59,10 +59,15 @@ export const empresa = {
   /* ---- digital ---- */
   site: "https://nowzecom.eskalei.com.br",
   siteExibicao: "nowzecom.eskalei.com.br",
-  /* Painel do lojista ainda fora do ar (22/12/2026). Com null, o
-     "Entrar" some do menu e o "Comece agora" dos planos leva para
-     /demo. Quando o painel subir, basta pôr a URL dele aqui. */
-  painel: null as string | null,
+  /* Painel do lojista (apps/admin da plataforma). "Entrar" abre o
+     painel; "Criar conta" e os planos abrem o cadastro dele. */
+  painel: "https://admin.nowzecom.eskalei.com.br",
+  get cadastro() {
+    return `${this.painel}/cadastro`;
+  },
+  /* Acordo de Tratamento de Dados que o lojista aceita no cadastro.
+     O texto mora na plataforma; /dpa daqui só encaminha para lá. */
+  dpa: "https://www.nowzecom.eskalei.com.br/dpa",
 
   /* ---- jurídico ---- */
   foro: "Brasília, Distrito Federal",
