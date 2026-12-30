@@ -78,6 +78,8 @@ Toda decisão abaixo deriva daqui. Se uma escolha nova contraria uma destas linh
 
 Exceção: o Hero tem padding próprio por causa do header fixo: barra branca de 72px (68px no celular) com uma faixa laranja de 38px em cima, que sai ao rolar. O próprio `Header` devolve os 38px da faixa à página. Nas páginas internas, a primeira seção leva `.section-topo` (104px no celular, 128px no computador): `pt-*` não funciona ali, porque `.section` vence os utilitários.
 
+No Hero, os controles do montador só existem com duas colunas (1100px ou mais). Abaixo disso, a prévia fica sozinha e as lojas de `lojas`, em `data/montador.ts`, se revezam em laço.
+
 ## Tipografia
 
 Uma família só — **Geist**, carregada da pasta `fonts/` por `next/font/local` em `--font-geist`. O que separa os níveis é peso e tracking, não fonte. Quanto maior o texto, mais apertado o tracking.

@@ -59,12 +59,68 @@ export const estilos = ["Moderna", "Clássica", "Marcante"];
 
 export const inicial = { nome: "Casa Lume", ramo: 0, cor: 1, estilo: 1 };
 
-/* demonstração automática: roda uma vez e para no primeiro toque */
+/* computador: demonstração automática, roda uma vez e para no primeiro toque */
 export const demonstracao = [
   { nome: "Meia Lua", ramo: 1, cor: 3, estilo: 1 },
   { nome: "Pista", ramo: 1, cor: 2, estilo: 2 },
   { nome: "Achadinhos", ramo: 2, cor: 4, estilo: 0 },
   { nome: "Casa Lume", ramo: 0, cor: 1, estilo: 1 },
+];
+
+/* celular e tablet em pé: sem controles, estas lojas se revezam em laço.
+   A primeira é igual à loja `inicial`. */
+export const lojas = [
+  { ...ramos[0], loja: "Casa Lume", cor: 1, estilo: 1 },
+  {
+    loja: "Pista",
+    cor: 2,
+    estilo: 2,
+    menu: "Moda",
+    frase: "Feito para sair com você.",
+    anuncio: "Lançamento novo toda sexta",
+    capa: produtos.tenis,
+    itens: [produtos.bolsa, produtos.tenis, produtos.fone],
+  },
+  {
+    loja: "Achadinhos",
+    cor: 4,
+    estilo: 0,
+    menu: "Achados",
+    frase: "Achados para todo dia.",
+    anuncio: "10% na primeira compra",
+    capa: produtos.fone,
+    itens: [produtos.bolsa, produtos.jarro, produtos.fone],
+  },
+  {
+    loja: "Meia Lua",
+    cor: 3,
+    estilo: 1,
+    menu: "Bolsas",
+    frase: "A bolsa que vai com tudo.",
+    anuncio: "Troca grátis em 30 dias",
+    capa: produtos.bolsa,
+    itens: [produtos.tenis, produtos.bolsa, produtos.fone],
+  },
+  {
+    loja: "Cantinho",
+    cor: 0,
+    estilo: 0,
+    menu: "Móveis",
+    frase: "Um canto novo na sua casa.",
+    anuncio: "Entrega em todo o Brasil",
+    capa: produtos.banco,
+    itens: [produtos.luminaria, produtos.jarro, produtos.banco],
+  },
+  {
+    loja: "Forma",
+    cor: 5,
+    estilo: 2,
+    menu: "Cerâmica",
+    frase: "Feito à mão, peça por peça.",
+    anuncio: "Peças novas todo mês",
+    capa: produtos.jarro,
+    itens: [produtos.banco, produtos.luminaria, produtos.jarro],
+  },
 ];
 
 export const textos = {
@@ -74,4 +130,5 @@ export const textos = {
   estilo: "Estilo",
   semNome: "Sua loja",
   rotulo: "Exemplo ilustrativo",
+  laco: "Exemplos de lojas com nomes, produtos, cores e estilos diferentes",
 };

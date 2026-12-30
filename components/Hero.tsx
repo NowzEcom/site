@@ -9,6 +9,7 @@ import {
   demonstracao,
   estilos,
   inicial,
+  lojas,
   ramos,
   textos,
 } from "@/data/montador";
@@ -34,11 +35,75 @@ const classeEstilo = [css.moderna, css.classica, css.marcante];
 
 export default function Hero() {
   const [loja, setLoja] = useState(inicial);
+  /* numa coluna só não há controles: as lojas se revezam em laço */
+  const [laco, setLaco] = useState(false);
   const parar = useRef<() => void>(() => {});
+  const previa = useRef<HTMLDivElement>(null);
 
-  /* A demonstração digita e troca as cores sozinha, uma volta só.
+  /* o corte é o mesmo de Hero.module.css. `ramo` aponta para listas
+     diferentes nos dois modos, por isso a loja volta à inicial */
+  useEffect(() => {
+    const duasColunas = window.matchMedia("(min-width: 1100px)");
+    const ajustar = () => {
+      setLaco(!duasColunas.matches);
+      setLoja(inicial);
+    };
+    if (!duasColunas.matches) ajustar();
+    duasColunas.addEventListener("change", ajustar);
+    return () => duasColunas.removeEventListener("change", ajustar);
+  }, []);
+
+  /* Laço: apaga o nome, digita o próximo e a loja muda junto. Só anda
+     com a prévia na tela e fica parado com movimento reduzido. */
+  useEffect(() => {
+    const alvo = previa.current;
+    if (!laco || !alvo) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let espera: ReturnType<typeof setTimeout>;
+    let atual = 0;
+    let letras = lojas[0].loja.length;
+    let apagando = true;
+
+    const passo = () => {
+      if (!apagando) letras += 1;
+      else if (letras > 1) letras -= 1;
+      else {
+        apagando = false;
+        atual = (atual + 1) % lojas.length;
+      }
+      const { loja: nome, cor, estilo } = lojas[atual];
+      const digitado = nome.slice(0, letras);
+      const ramo = !apagando && letras > 1 ? atual : null;
+      const fim = !apagando && letras === nome.length;
+      setLoja((antes) => ({
+        nome: digitado,
+        ramo: ramo ?? antes.ramo,
+        cor: fim ? cor : antes.cor,
+        estilo: fim ? estilo : antes.estilo,
+      }));
+      if (fim) apagando = true;
+      espera = setTimeout(passo, fim ? 2300 : apagando ? 45 : 95);
+    };
+
+    const visivel = new IntersectionObserver(([entrada]) => {
+      clearTimeout(espera);
+      if (!entrada.isIntersecting) return;
+      /* fotos prontas antes da troca, para a loja não piscar */
+      for (const { capa } of lojas) new window.Image().src = capa.foto;
+      espera = setTimeout(passo, 1600);
+    });
+    visivel.observe(alvo);
+    return () => {
+      visivel.disconnect();
+      clearTimeout(espera);
+    };
+  }, [laco]);
+
+  /* Computador: a demonstração digita e troca as cores uma volta só.
      Para no primeiro toque e nem começa com movimento reduzido. */
   useEffect(() => {
+    if (!window.matchMedia("(min-width: 1100px)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let espera: ReturnType<typeof setTimeout>;
@@ -73,7 +138,7 @@ export default function Hero() {
     setLoja((atual) => ({ ...atual, ...parte }));
   };
 
-  const ramo = ramos[loja.ramo];
+  const ramo = laco ? lojas[loja.ramo] : ramos[loja.ramo];
   const cor = cores[loja.cor];
   const nome = loja.nome.trim() || textos.semNome;
 
@@ -161,8 +226,9 @@ export default function Hero() {
         {/* Ilustração, não interface: um rótulo só para leitor de tela,
             sem anunciar produto e preço inventados como se fossem reais */}
         <div
+          ref={previa}
           role="img"
-          aria-label={`Prévia da loja ${nome}, com a cor ${cor.nome.toLowerCase()} e estilo ${estilos[loja.estilo].toLowerCase()}`}
+          aria-label={laco ? textos.laco : `Prévia da loja ${nome}, com a cor ${cor.nome.toLowerCase()} e estilo ${estilos[loja.estilo].toLowerCase()}`}
           className={`${css.previa} ${classica.variable} ${marcante.variable} ${classeEstilo[loja.estilo]}`}
           style={marca}
         >
