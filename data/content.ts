@@ -6,6 +6,8 @@ export const brand = {
 };
 
 export const nav = {
+  /* faixa laranja no topo de todas as páginas */
+  aviso: "Sem fidelidade e sem comissão sobre as suas vendas.",
   links: [
     { label: "Plataforma", href: "/#plataforma" },
     { label: "Operação", href: "/#operacao" },

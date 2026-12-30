@@ -29,7 +29,7 @@ export default function PlanosPage() {
     <main>
       <Header />
 
-      <section className="section pt-32 sm:pt-36">
+      <section className="section section-topo">
         <div className="wrap relative">
           <Reveal className="text-center">
             <Badge>{plans.badge}</Badge>

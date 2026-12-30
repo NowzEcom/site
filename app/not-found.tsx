@@ -13,7 +13,7 @@ export default function NotFound() {
   return (
     <>
       <Header />
-      <main className="section flex min-h-[70vh] items-center pt-32">
+      <main className="section section-topo flex min-h-[70vh] items-center">
         <div className="wrap text-center">
           <p className="badge mx-auto">Erro 404</p>
           <h1 className="section-title mt-6">

@@ -4,117 +4,98 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { brand, nav } from "@/data/content";
+import css from "./Header.module.css";
 
+/* Faixa laranja de aviso e barra branca, na largura toda.
+   Ao rolar, a faixa sai e fica só a barra. */
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKey);
+    };
   }, []);
 
+  const close = () => setOpen(false);
+
   return (
-    /* barra preta flutuante: descola do topo e encolhe um pouco ao rolar */
-    <header className="fixed inset-x-0 top-3 z-50 px-4 sm:top-4 sm:px-6">
-      <div
-        className={`surface-dark floating-bar mx-auto flex max-w-[1120px] items-center justify-between border px-4 transition-all duration-300 sm:px-5 ${
-          scrolled
-            ? "h-14 border-white/12 bg-ink/95 backdrop-blur"
-            : "h-16 border-transparent"
-        }`}
-      >
-        <a href="/#hero" className="flex items-center">
-          <Image
-            src="/brand/nowzecom-lockup-light.svg"
-            alt={brand.name}
-            width={664}
-            height={160}
-            priority
-            unoptimized
-            className="h-7 w-auto sm:h-8"
-          />
-        </a>
+    <>
+      {/* a barra é fixa: isto devolve à página a altura da faixa */}
+      <div aria-hidden="true" className={css.espaco} />
 
-        <nav className="hidden items-center gap-8 md:flex">
-          {nav.links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-white transition-colors hover:text-accent"
-            >
-              {link.label}
+      <header className={`${css.topo} ${scrolled ? css.semFaixa : ""}`}>
+        <p className={css.faixa}>{nav.aviso}</p>
+
+        <div className={css.barra}>
+          <div className={css.esquerda}>
+            <a href="/#hero" className={css.logo}>
+              <Image
+                src="/brand/nowzecom-lockup-tinta.svg"
+                alt={brand.name}
+                width={664}
+                height={160}
+                priority
+                unoptimized
+              />
             </a>
-          ))}
-        </nav>
+            <nav className={css.links}>
+              {nav.links.map((link) => (
+                <a key={link.href} href={link.href}>
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          </div>
 
-        <div className="hidden items-center gap-5 md:flex">
-          <a
-            href={nav.loginHref}
-            className="text-sm text-white transition-colors hover:text-accent"
-          >
-            {nav.loginLabel}
-          </a>
-          {/* sobre preto a laranja tem contraste de sobra e pode liderar */}
-          <a href={nav.ctaHref} className="btn btn-sm btn-accent">
-            {nav.ctaLabel}
-          </a>
+          <div className={css.acoes}>
+            <a href={nav.loginHref} className={css.entrar}>
+              {nav.loginLabel}
+            </a>
+            <a href={nav.ctaHref} className="btn btn-sm btn-primary">
+              {nav.ctaLabel}
+            </a>
+            <button
+              type="button"
+              aria-label={open ? "Fechar menu" : "Abrir menu"}
+              aria-expanded={open}
+              onClick={() => setOpen(!open)}
+              className={css.menu}
+            >
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
 
-        {/* mobile: só o hambúrguer. O CTA saiu da barra e virou botão
-            dentro do menu, onde tem largura para respirar. */}
-        <div className="flex items-center md:hidden">
-          <button
-            type="button"
-            aria-label={open ? "Fechar menu" : "Abrir menu"}
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-            /* o ícone tem 22px, mas a área de toque precisa ter 44:
-               o -mr-2 devolve o espaço extra para não deslocar a barra */
-            className="-mr-2 flex h-11 w-11 items-center justify-center text-white"
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
-      </div>
-
-      {open && (
-        <div className="surface-dark floating-bar mx-auto mt-2 max-w-[1120px] border border-white/12 md:hidden">
-          <nav className="flex flex-col gap-4 p-5">
-            {nav.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="text-base text-white hover:text-accent"
-              >
-                {link.label}
-              </a>
-            ))}
-            {/* ações, separadas da navegação por um filete.
-                btn-md dá 44px de altura — o alvo de toque que os
-                links de 24px do menu não tinham. */}
-            <div className="mt-1 flex flex-col gap-2.5 border-t border-white/12 pt-4">
-              <a
-                href={nav.ctaHref}
-                onClick={() => setOpen(false)}
-                className="btn btn-md btn-accent w-full"
-              >
+        {open && (
+          <div className={css.painel}>
+            <nav>
+              {nav.links.map((link) => (
+                <a key={link.href} href={link.href} onClick={close}>
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+            <div className={css.painelAcoes}>
+              <a href={nav.ctaHref} onClick={close} className="btn btn-lg btn-primary">
                 {nav.ctaLabel}
               </a>
-              <a
-                href={nav.loginHref}
-                onClick={() => setOpen(false)}
-                className="btn btn-md btn-glass w-full"
-              >
+              <a href={nav.loginHref} onClick={close} className="btn btn-lg btn-ghost">
                 {nav.loginLabel}
               </a>
             </div>
-          </nav>
-        </div>
-      )}
-    </header>
+          </div>
+        )}
+      </header>
+    </>
   );
 }

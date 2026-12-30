@@ -21,7 +21,7 @@ export default function ParceirosPage() {
     <main>
       <Header />
 
-      <section className="section overflow-hidden pt-40 sm:pt-52">
+      <section className="section section-topo overflow-hidden">
         <div
           aria-hidden
           className="pointer-events-none absolute -left-[300px] top-1/3 h-[600px] w-[600px] rounded-full opacity-25 blur-3xl"

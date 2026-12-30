@@ -15,7 +15,7 @@ export default function LegalDoc({ doc }: LegalDocProps) {
     <main>
       <Header />
 
-      <section className="section pt-40 sm:pt-48">
+      <section className="section section-topo">
         <div className="wrap">
           <div className="mx-auto max-w-3xl">
             <Reveal>

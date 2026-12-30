@@ -8,7 +8,7 @@ Creme, tinta e laranja. Sem gradiente e sem sombra — **a borda é o elemento e
 
 Toda decisão abaixo deriva daqui. Se uma escolha nova contraria uma destas linhas, a escolha está errada — não a regra.
 
-1. **`#FF6B2C` nunca é texto sobre fundo claro.** Sobre o creme dá 2,64:1 — reprova em qualquer nível. Sobre a tinta preta sobe para 6,62:1 e pode liderar; por isso o CTA laranja vive no header preto.
+1. **`#FF6B2C` nunca é texto sobre fundo claro.** Sobre o creme dá 2,64:1 — reprova em qualquer nível. Sobre a tinta preta sobe para 6,62:1 e pode liderar; por isso o CTA laranja só vive sobre superfície escura.
 2. **Texto sobre laranja é tinta, nunca branco.** Tinta/laranja: 6,62:1. Branco/laranja: 2,84:1.
 3. **A ação primária é tinta.** A laranja é acento — sublinhado, selo, pulso, um CTA sobre preto. Aparece pouco de propósito.
 4. **Sem gradiente, sem sombra.** Hierarquia sai de borda, superfície e peso tipográfico. `.glow` existe só como nome herdado e não faz nada.
@@ -50,7 +50,7 @@ Toda decisão abaixo deriva daqui. Se uma escolha nova contraria uma destas linh
 
 | Token | Valor | Classe Tailwind | Uso |
 |---|---|---|---|
-| `--radius-control` | 8px | `rounded-control` | Botão, campo, selo, barra do header |
+| `--radius-control` | 8px | `rounded-control` | Botão, campo, selo |
 | `--radius-tile` | 12px | `rounded-tile` | Tile de ícone |
 | `--radius-card` | 12px | `rounded-card` | Card e superfície |
 | `--radius-panel` | 16px | `rounded-panel` | Painel grande |
@@ -76,7 +76,7 @@ Toda decisão abaixo deriva daqui. Se uma escolha nova contraria uma destas linh
 </section>
 ```
 
-Exceção: o Hero tem padding próprio por causa do header fixo (flutua a 12px do topo, encolhe de 64px para 56px ao rolar).
+Exceção: o Hero tem padding próprio por causa do header fixo: barra branca de 72px (68px no celular) com uma faixa laranja de 38px em cima, que sai ao rolar. O próprio `Header` devolve os 38px da faixa à página. Nas páginas internas, a primeira seção leva `.section-topo` (104px no celular, 128px no computador): `pt-*` não funciona ali, porque `.section` vence os utilitários.
 
 ## Tipografia
 
@@ -120,7 +120,7 @@ Uma família só — **Geist**, carregada por `next/font/google` em `--font-geis
 | Classe | Visual | Onde usar |
 |---|---|---|
 | `.btn-primary` | Tinta, texto branco | Ação primária em fundo claro |
-| `.btn-accent` | Laranja, texto tinta | **Só sobre superfície escura** — header e CTA final |
+| `.btn-accent` | Laranja, texto tinta | **Só sobre superfície escura** — CTA final |
 | `.btn-ghost` | Transparente com borda | Ação secundária |
 | `.btn-link` | Só texto, sem padding lateral | Terciária, geralmente com seta |
 | `.btn-white` | Branco, texto tinta | Sobre bloco escuro |
@@ -141,11 +141,10 @@ O grid de recursos alterna card claro e card escuro. As ilustrações dentro do 
 | `.card-accent` | Laranja com texto tinta | Um por página, no máximo |
 | `.ghost-panel` | Painel branco, raio 16px | Comparativo |
 | `.glass` | Superfície branca com filete | Superfícies leves |
-| `.surface-dark` | Bloco escuro de largura total | Header, CTA final |
+| `.surface-dark` | Bloco escuro de largura total | CTA final |
 | `.surface-brand` · `.card-brand` | Tinta com texto branco, com raio de card | Blocos de marca |
 | `.card-dots` | Textura de pontos em branco a 8,5%, dentro do card escuro | Card escuro |
 | `.icon-tile` | Tile 12px em tinta com ícone branco; vira vidro dentro de `.card-dark` | Ícones ilustrativos |
-| `.floating-bar` | Raio de controle (8px) | Barra do header |
 | `.glow` | `box-shadow: none` | Herdado. Não faz nada |
 
 ## Badge
@@ -185,7 +184,8 @@ Neutralizados de propósito na virada para o claro (`display: none` ou `animatio
 
 | Arquivo | Quando usar |
 |---|---|
-| `nowzecom-lockup-light.svg` | Header — wordmark claro sobre a barra preta |
+| `nowzecom-lockup-tinta.svg` | Header — ícone laranja e wordmark em tinta sobre a barra branca |
+| `nowzecom-lockup-light.svg` | Rodapé — wordmark claro sobre fundo escuro |
 | `nowzecom-lockup.svg` | Fundo claro, wordmark em tinta |
 | `nowzecom-lockup-coral.svg` | Frame do pisca laranja, sobreposto ao lockup normal |
 | `nowzecom-lockup-negativo.svg` | Fundo escuro, sem a caixa do ícone |

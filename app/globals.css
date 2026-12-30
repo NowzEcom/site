@@ -27,7 +27,7 @@
      Nada de rounded-2xl / rounded-full solto no JSX. Todo canto
      arredondado sai de um destes quatro, via .btn/.badge/.card-* ou
      pelos utilitários rounded-control / -tile / -card / -panel. */
-  --radius-control: 8px; /* botão, campo, selo, barra do header */
+  --radius-control: 8px; /* botão, campo, selo */
   --radius-badge: 8px; /* alias de control, para chamadas antigas */
   --radius-tile: 12px; /* tile de ícone */
   --radius-card: 12px; /* card e superfície */
@@ -65,8 +65,8 @@ html {
   overflow-x: hidden;
 }
 
-/* Âncoras: a barra flutuante ocupa os ~76px do topo e cobria 20px do
-   conteúdo em cada salto de #recursos, #nichos e #faq. */
+/* Âncoras: a barra fixa ocupa até 72px do topo e cobriria o começo de
+   cada seção no salto de #recursos, #nichos e #faq. */
 :target,
 section[id] {
   scroll-margin-top: 88px;
@@ -263,6 +263,18 @@ body {
   }
 }
 
+/* primeira seção das páginas internas: folga para o header fixo.
+   Aqui, e não com pt-*, porque .section vence os utilitários. */
+.section-topo {
+  padding-top: 6.5rem;
+}
+
+@media (min-width: 640px) {
+  .section-topo {
+    padding-top: 8rem;
+  }
+}
+
 /* faixa de superfície branca, para dar ritmo sem usar cor */
 .section-alt {
   background-color: var(--color-surface);
@@ -447,11 +459,6 @@ body {
   border-radius: var(--radius-card);
   background: var(--color-accent);
   color: var(--color-ink);
-}
-
-/* barra flutuante do header — mesmo raio do botão, pelo mesmo token */
-.floating-bar {
-  border-radius: var(--radius-control);
 }
 
 /* bloco escuro de largura total */
