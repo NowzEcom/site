@@ -1,0 +1,168 @@
+/* Segunda dobra: título centralizado e o mapa com pedidos pingando. */
+.secao {
+  overflow: hidden;
+}
+.wrap {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 72px 1.5rem 56px;
+}
+.wrap h2 {
+  text-align: center;
+  font-size: clamp(32px, 4.2vw, 56px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.texto {
+  max-width: 560px;
+  margin: 18px auto 0;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+/* ---- mapa ---- */
+.mapa {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 72px auto 0;
+  aspect-ratio: 760 / 740;
+}
+.mapa svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pontos {
+  fill: none;
+  stroke: #dccdc0;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+.bolinha {
+  fill: var(--color-accent);
+  stroke: var(--color-ink);
+  stroke-width: 3;
+}
+.anel {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 4;
+  transform-origin: 0 0;
+  animation: abrir 1.7s ease-out both;
+}
+.anel2 {
+  animation-delay: 0.45s;
+}
+@keyframes abrir {
+  from {
+    transform: scale(0.15);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* ---- cartão do pedido ----
+   No celular fica acima da cidade e preso às bordas do mapa; no
+   computador abre para o lado de fora. */
+.cartao {
+  --vida: 5.1s; /* NO_MAPA × RITMO, em PedidosNoMapa.tsx */
+  --w: 212px;
+  --h: 58px;
+  position: absolute;
+  z-index: 1;
+  left: clamp(0px, calc(var(--x) - var(--w) / 2), calc(100% - var(--w)));
+  top: calc(var(--y) - var(--h) - 14px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: var(--w);
+  height: var(--h);
+  padding: 6px;
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background: #fff;
+  font-size: 13.5px;
+  line-height: 1.4;
+  white-space: nowrap;
+  animation: durar var(--vida) linear both;
+}
+.cartao img {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-control);
+  object-fit: cover;
+}
+.cartao b {
+  display: block;
+  font-weight: 600;
+}
+@keyframes durar {
+  0% {
+    opacity: 0;
+    scale: 0.85;
+  }
+  6%,
+  90% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+.parado * {
+  animation-play-state: paused;
+}
+
+@media (max-width: 959px) {
+  .saindo {
+    visibility: hidden;
+  }
+}
+
+@media (min-width: 960px) {
+  .wrap {
+    padding: 96px 1.5rem 88px;
+  }
+  .mapa {
+    margin-top: 48px;
+  }
+  .cartao {
+    --w: 236px;
+    --h: 66px;
+    left: calc(var(--x) - var(--w) - 16px);
+    top: calc(var(--y) - var(--h) / 2);
+    gap: 12px;
+    padding: 7px;
+    font-size: 15px;
+  }
+  .cartao img {
+    width: 50px;
+    height: 50px;
+  }
+  .leste {
+    left: calc(var(--x) + 16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartao {
+    animation: none;
+  }
+  .anel {
+    display: none;
+  }
+}

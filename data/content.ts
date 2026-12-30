@@ -20,12 +20,10 @@ export const nav = {
 };
 
 export const hero = {
-  badge: "PLATAFORMA DE E-COMMERCE",
-  titleLine1: "Seu e-commerce cresceu.",
-  titleLine2: "A plataforma precisa acompanhar.",
+  titleLine1: "Sua loja online.",
+  titleLine2: "Pronta para vender.",
   subtitle:
-    "Centralize catálogo, pedidos, clientes e canais em uma plataforma de e-commerce preparada para acompanhar sua operação sem adicionar complexidade desnecessária.",
-  microcopy: "Da vitrine à operação, tudo conectado.",
+    "Crie, personalize e gerencie sua loja virtual com facilidade. Tudo o que sua marca precisa para vender pela internet, em um só lugar.",
   ctaPrimary: "Criar minha loja",
   ctaPrimaryHref: empresa.cadastro,
 };

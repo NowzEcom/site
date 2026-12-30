@@ -1,82 +1,285 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { hero, visibilidade } from "@/data/content";
-import DashboardMockup from "./DashboardMockup";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Image from "next/image";
+import { Archivo, Fraunces } from "next/font/google";
+import { hero } from "@/data/content";
+import {
+  cores,
+  demonstracao,
+  estilos,
+  inicial,
+  ramos,
+  textos,
+} from "@/data/montador";
+import css from "./Hero.module.css";
+
+/* fontes só da loja de exemplo: sem preload, baixam quando o estilo é usado */
+const classica = Fraunces({
+  subsets: ["latin"],
+  weight: "600",
+  variable: "--font-classica",
+  preload: false,
+});
+const marcante = Archivo({
+  subsets: ["latin"],
+  weight: "800",
+  style: "italic",
+  variable: "--font-marcante",
+  preload: false,
+});
+
+const classeEstilo = [css.moderna, css.classica, css.marcante];
 
 export default function Hero() {
+  const [loja, setLoja] = useState(inicial);
+  const parar = useRef<() => void>(() => {});
+
+  /* A demonstração digita e troca as cores sozinha, uma volta só.
+     Para no primeiro toque e nem começa com movimento reduzido. */
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let espera: ReturnType<typeof setTimeout>;
+    let ativa = true;
+    parar.current = () => {
+      ativa = false;
+      clearTimeout(espera);
+    };
+
+    const digitar = (marca: number, letra: number) => {
+      const alvo = demonstracao[marca];
+      if (!ativa || !alvo) return;
+      const fim = letra === alvo.nome.length;
+      setLoja((atual) => ({
+        nome: alvo.nome.slice(0, letra),
+        ramo: letra >= 3 ? alvo.ramo : atual.ramo,
+        cor: fim ? alvo.cor : atual.cor,
+        estilo: fim ? alvo.estilo : atual.estilo,
+      }));
+      espera = setTimeout(
+        () => (fim ? digitar(marca + 1, 1) : digitar(marca, letra + 1)),
+        fim ? 2600 : 90,
+      );
+    };
+
+    espera = setTimeout(() => digitar(0, 1), 1700);
+    return () => parar.current();
+  }, []);
+
+  const mudar = (parte: Partial<typeof inicial>) => {
+    parar.current();
+    setLoja((atual) => ({ ...atual, ...parte }));
+  };
+
+  const ramo = ramos[loja.ramo];
+  const cor = cores[loja.cor];
+  const nome = loja.nome.trim() || textos.semNome;
+
+  /* a cor escolhida vale só dentro da prévia; o resto da página segue
+     a paleta da Nowzecom */
+  const marca = {
+    "--marca": cor.cor,
+    "--marca-sobre": cor.sobre,
+    "--marca-clara": cor.clara,
+    "--marca-texto": cor.noBranco,
+  } as CSSProperties;
+
+  const anuncio = (
+    <div className={css.anuncio}>
+      <div>
+        {Array.from({ length: 8 }, (_, i) => (
+          <span key={i}>{ramo.anuncio}</span>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
-    /* fundo creme, sem cortina de glow: no claro o hero se sustenta no espaço */
-    <section id="hero" className="relative overflow-hidden pb-20 pt-32 sm:pt-40">
-      <div className="wrap relative z-10 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <span className="badge">{hero.badge}</span>
-        </motion.div>
+    <section id="hero" className={css.hero}>
+      <div className={css.grade}>
+        <div className={css.texto}>
+          {/* H1 único da página; o <br> separa as duas frases */}
+          <h1>
+            {hero.titleLine1}
+            <br />
+            {hero.titleLine2}
+          </h1>
+          <p>{hero.subtitle}</p>
+        </div>
 
-        {/* H1 único da página. O <br> vale nos dois tamanhos: são duas
-            frases, e no mobile — onde cada uma ocupa duas linhas — o
-            corte entre elas é o que mantém a leitura. Sem ele, o
-            balanceamento juntava "A plataforma" ao fim da primeira.
-            Sem text-balance também: com ele, o mobile quebrava dentro
-            de "e-commerce", no hífen, para equilibrar as linhas. */}
-        <motion.h1
-          className="heading-tight mx-auto mt-7 max-w-4xl text-[34px] font-semibold leading-[1.06] sm:text-[56px]"
-          style={{ letterSpacing: "-0.035em" }}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.08 }}
-        >
-          {hero.titleLine1}
-          <br />
-          {hero.titleLine2}
-        </motion.h1>
-
-        <motion.p
-          className="mx-auto mt-6 max-w-[640px] text-[17px] leading-relaxed text-text-muted sm:text-lg"
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.16 }}
-        >
-          {hero.subtitle}
-        </motion.p>
-
-        <motion.div
-          className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4"
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
-          {/* no mobile o botão ocupa a largura toda: alvo de toque inteiro */}
+        <div className={css.acao}>
           <a href={hero.ctaPrimaryHref} className="btn btn-lg btn-primary w-full sm:w-auto">
             {hero.ctaPrimary}
-            <ArrowRight size={18} strokeWidth={1.75} />
           </a>
-        </motion.div>
+        </div>
 
-        <motion.p
-          className="mt-5 text-[13px] font-medium uppercase tracking-widest text-text-muted"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.36 }}
+        <div className={css.painel}>
+          <div>
+            <label htmlFor="montador-nome">{textos.nome}</label>
+            <input
+              id="montador-nome"
+              type="text"
+              maxLength={18}
+              autoComplete="off"
+              value={loja.nome}
+              onFocus={() => parar.current()}
+              onChange={(e) => mudar({ nome: e.target.value })}
+            />
+          </div>
+          <Opcoes
+            titulo={textos.ramo}
+            itens={ramos.map((r) => r.nome)}
+            ativo={loja.ramo}
+            escolher={(i) => mudar({ ramo: i })}
+          />
+          <fieldset>
+            <legend>{textos.cor}</legend>
+            <div className={css.linha}>
+              {cores.map((c, i) => (
+                <button
+                  key={c.nome}
+                  type="button"
+                  className={css.cor}
+                  style={{ backgroundColor: c.cor }}
+                  aria-label={c.nome}
+                  aria-pressed={i === loja.cor}
+                  onClick={() => mudar({ cor: i })}
+                />
+              ))}
+            </div>
+          </fieldset>
+          <Opcoes
+            titulo={textos.estilo}
+            itens={estilos}
+            ativo={loja.estilo}
+            escolher={(i) => mudar({ estilo: i })}
+          />
+        </div>
+
+        {/* Ilustração, não interface: um rótulo só para leitor de tela,
+            sem anunciar produto e preço inventados como se fossem reais */}
+        <div
+          role="img"
+          aria-label={`Prévia da loja ${nome}, com a cor ${cor.nome.toLowerCase()} e estilo ${estilos[loja.estilo].toLowerCase()}`}
+          className={`${css.previa} ${classica.variable} ${marcante.variable} ${classeEstilo[loja.estilo]}`}
+          style={marca}
         >
-          {hero.microcopy}
-        </motion.p>
+          <div className={css.janela}>
+            <div className={css.barra}>
+              <i />
+              <i />
+              <i />
+              <span>{textos.rotulo}</span>
+            </div>
+            {anuncio}
+            <div className={css.topo}>
+              <strong className={css.logo}>{nome}</strong>
+              <div className={css.menu}>
+                <b>Novidades</b>
+                <span>{ramo.menu}</span>
+                <span>Contato</span>
+              </div>
+              <span className={css.sacola}>
+                Sacola <i>2</i>
+              </span>
+            </div>
+            <div className={css.banner}>
+              <div>
+                <p className={css.frase}>{ramo.frase}</p>
+                <span className={css.botao}>Ver coleção</span>
+              </div>
+              <Foto src={ramo.capa.foto} tamanho={506} prioridade />
+            </div>
+            <div className={css.vitrine}>
+              <div className={css.titulo}>
+                <b>Mais vendidos</b>
+                <span>Ver todos</span>
+              </div>
+              <div className={css.produtos}>
+                {ramo.itens.map((p) => (
+                  <div key={p.nome}>
+                    <div className={css.foto}>
+                      <Foto src={p.foto} tamanho={506} />
+                      <em>{p.selo}</em>
+                    </div>
+                    <p>{p.nome}</p>
+                    <div className={css.preco}>
+                      <b>{p.preco}</b>
+                      <i>+</i>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className={css.rodape}>
+                <b>{nome}</b>
+                <span>Receba as novidades</span>
+              </div>
+            </div>
+          </div>
 
-        <div className="relative mt-16 sm:mt-20">
-          <DashboardMockup />
-          {/* a prova visual é uma ilustração; dizer isso em voz alta é
-              mais barato que perder a confiança de quem repara — mas em
-              uma linha, que a etiqueta dentro do painel já repete */}
-          <p className="mt-4 text-[13px] text-text-muted">
-            {visibilidade.demoNoteCurta}
-          </p>
+          <div className={css.celular}>
+            <div>
+              {anuncio}
+              <div className={css.celularTopo}>
+                <strong className={css.logo}>{nome}</strong>
+              </div>
+              <div className={css.celularFoto}>
+                <Foto src={ramo.capa.foto} tamanho={506} />
+              </div>
+              <div className={css.celularBanner}>
+                <p className={css.frase}>{ramo.frase}</p>
+                <span className={css.botao}>Ver coleção</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function Foto({
+  src,
+  tamanho,
+  prioridade = false,
+}: {
+  src: string;
+  tamanho: number;
+  prioridade?: boolean;
+}) {
+  return (
+    <Image src={src} alt="" width={tamanho} height={tamanho} priority={prioridade} unoptimized />
+  );
+}
+
+function Opcoes({
+  titulo,
+  itens,
+  ativo,
+  escolher,
+}: {
+  titulo: string;
+  itens: string[];
+  ativo: number;
+  escolher: (indice: number) => void;
+}) {
+  return (
+    <fieldset>
+      <legend>{titulo}</legend>
+      <div className={css.linha}>
+        {itens.map((item, i) => (
+          <button
+            key={item}
+            type="button"
+            className={css.opcao}
+            aria-pressed={i === ativo}
+            onClick={() => escolher(i)}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+    </fieldset>
   );
 }

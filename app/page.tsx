@@ -1,6 +1,6 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Tese from "@/components/home/Tese";
+import PedidosNoMapa from "@/components/home/PedidosNoMapa";
 import Plataforma from "@/components/home/Plataforma";
 import Operacao from "@/components/home/Operacao";
 import Vitrine from "@/components/home/Vitrine";
@@ -17,7 +17,7 @@ import Footer from "@/components/Footer";
 
 /* Ordem da página = narrativa.
 
-   por que existe (Hero, Tese)
+   o que você ganha (Hero, PedidosNoMapa)
      → o que organiza (Plataforma)
        → como funciona (Operação, Vitrine, Catálogo, Canais)
          → o que permite (Extensibilidade, Visibilidade)
@@ -34,7 +34,7 @@ export default function Home() {
     <main>
       <Header />
       <Hero />
-      <Tese />
+      <PedidosNoMapa />
       <Plataforma />
       <Operacao />
       <Vitrine />
