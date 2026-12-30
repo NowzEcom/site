@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
-import { Archivo, Fraunces } from "next/font/google";
+import localFont from "next/font/local";
 import { hero } from "@/data/content";
 import {
   cores,
@@ -15,14 +15,15 @@ import {
 import css from "./Hero.module.css";
 
 /* fontes só da loja de exemplo: sem preload, baixam quando o estilo é usado */
-const classica = Fraunces({
-  subsets: ["latin"],
+const classica = localFont({
+  src: "../fonts/fraunces-600.woff2",
   weight: "600",
   variable: "--font-classica",
+  adjustFontFallback: "Times New Roman",
   preload: false,
 });
-const marcante = Archivo({
-  subsets: ["latin"],
+const marcante = localFont({
+  src: "../fonts/archivo-800-italico.woff2",
   weight: "800",
   style: "italic",
   variable: "--font-marcante",

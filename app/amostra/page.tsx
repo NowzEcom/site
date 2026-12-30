@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Geist, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import {
   ArrowRight,
   Check,
@@ -11,10 +11,10 @@ import {
   QrCode,
 } from "lucide-react";
 
-/* Geist Sans vem do next/font/google — sem dependência nova.
+/* As duas fontes vêm da pasta fonts/ — sem dependência nova.
    A Inter fica carregada só para o comparativo no fim da página. */
-const geist = Geist({ subsets: ["latin"], weight: ["400", "500", "600"] });
-const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"] });
+const geist = localFont({ src: "../../fonts/geist.woff2", weight: "100 900" });
+const inter = localFont({ src: "../../fonts/inter.woff2", weight: "100 900" });
 
 export const metadata: Metadata = {
   title: "Amostra de paleta — Nowzecom",

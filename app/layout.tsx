@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { brand } from "@/data/content";
 import { empresa } from "@/data/empresa";
 import Consent from "@/components/Consent";
 
-const geist = Geist({
-  subsets: ["latin"],
+const geist = localFont({
+  src: "../fonts/geist.woff2",
+  weight: "100 900",
   variable: "--font-geist",
 });
 

@@ -80,7 +80,7 @@ Exceção: o Hero tem padding próprio por causa do header fixo: barra branca de
 
 ## Tipografia
 
-Uma família só — **Geist**, carregada por `next/font/google` em `--font-geist`. O que separa os níveis é peso e tracking, não fonte. Quanto maior o texto, mais apertado o tracking.
+Uma família só — **Geist**, carregada da pasta `fonts/` por `next/font/local` em `--font-geist`. O que separa os níveis é peso e tracking, não fonte. Quanto maior o texto, mais apertado o tracking.
 
 | Nível | Tamanho | Peso | Tracking |
 |---|---|---|---|
