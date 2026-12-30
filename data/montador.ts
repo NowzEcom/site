@@ -2,7 +2,7 @@
    MONTADOR DA PRIMEIRA DOBRA — conteúdo da loja de exemplo.
 
    Tudo aqui é ilustrativo: nomes, produtos e preços não são de
-   lojas reais. A etiqueta `rotulo` diz isso na própria prévia.
+   lojas reais.
    ========================================================= */
 
 type Produto = { foto: string; nome: string; preco: string; selo: string };
@@ -67,60 +67,15 @@ export const demonstracao = [
   { nome: "Casa Lume", ramo: 0, cor: 1, estilo: 1 },
 ];
 
-/* celular e tablet em pé: sem controles, estas lojas se revezam em laço.
-   A primeira é igual à loja `inicial`. */
+/* celular e tablet em pé: sem controles, uma loja em cada aparelho da
+   fila. FilaDeLojas.module.css posiciona seis; mudou a quantidade, mude lá. */
 export const lojas = [
-  { ...ramos[0], loja: "Casa Lume", cor: 1, estilo: 1 },
-  {
-    loja: "Pista",
-    cor: 2,
-    estilo: 2,
-    menu: "Moda",
-    frase: "Feito para sair com você.",
-    anuncio: "Lançamento novo toda sexta",
-    capa: produtos.tenis,
-    itens: [produtos.bolsa, produtos.tenis, produtos.fone],
-  },
-  {
-    loja: "Achadinhos",
-    cor: 4,
-    estilo: 0,
-    menu: "Achados",
-    frase: "Achados para todo dia.",
-    anuncio: "10% na primeira compra",
-    capa: produtos.fone,
-    itens: [produtos.bolsa, produtos.jarro, produtos.fone],
-  },
-  {
-    loja: "Meia Lua",
-    cor: 3,
-    estilo: 1,
-    menu: "Bolsas",
-    frase: "A bolsa que vai com tudo.",
-    anuncio: "Troca grátis em 30 dias",
-    capa: produtos.bolsa,
-    itens: [produtos.tenis, produtos.bolsa, produtos.fone],
-  },
-  {
-    loja: "Cantinho",
-    cor: 0,
-    estilo: 0,
-    menu: "Móveis",
-    frase: "Um canto novo na sua casa.",
-    anuncio: "Entrega em todo o Brasil",
-    capa: produtos.banco,
-    itens: [produtos.luminaria, produtos.jarro, produtos.banco],
-  },
-  {
-    loja: "Forma",
-    cor: 5,
-    estilo: 2,
-    menu: "Cerâmica",
-    frase: "Feito à mão, peça por peça.",
-    anuncio: "Peças novas todo mês",
-    capa: produtos.jarro,
-    itens: [produtos.banco, produtos.luminaria, produtos.jarro],
-  },
+  { nome: "Casa Lume", cor: 1, estilo: 1, frase: "Peças boas para casa boa.", anuncio: "Frete grátis acima de R$ 299", foto: produtos.luminaria.foto },
+  { nome: "Pista", cor: 2, estilo: 2, frase: "Feito para sair com você.", anuncio: "Lançamento novo toda sexta", foto: produtos.tenis.foto },
+  { nome: "Achadinhos", cor: 4, estilo: 0, frase: "Achados para todo dia.", anuncio: "10% na primeira compra", foto: produtos.fone.foto },
+  { nome: "Meia Lua", cor: 3, estilo: 1, frase: "A bolsa que vai com tudo.", anuncio: "Troca grátis em 30 dias", foto: produtos.bolsa.foto },
+  { nome: "Cantinho", cor: 0, estilo: 0, frase: "Um canto novo na sua casa.", anuncio: "Entrega em todo o Brasil", foto: produtos.banco.foto },
+  { nome: "Forma", cor: 5, estilo: 2, frase: "Feito à mão, peça por peça.", anuncio: "Peças novas todo mês", foto: produtos.jarro.foto },
 ];
 
 export const textos = {
@@ -129,6 +84,5 @@ export const textos = {
   cor: "Cor da marca",
   estilo: "Estilo",
   semNome: "Sua loja",
-  rotulo: "Exemplo ilustrativo",
-  laco: "Exemplos de lojas com nomes, produtos, cores e estilos diferentes",
+  fila: "Exemplos de lojas com nomes, produtos, cores e estilos diferentes",
 };
